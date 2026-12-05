@@ -35,7 +35,7 @@ export default {
     }
 
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : ""
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       return json({ ok: false, message: "Please enter a valid email address." }, 400)
     }
 
@@ -44,7 +44,7 @@ export default {
     }
 
     try {
-      const brevoResponse = await fetch("https://api.brevo.com/v3/contacts", {
+      const brevoResponse = await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
         method: "POST",
         headers: {
           "api-key": env.BREVO_API_KEY,
@@ -53,19 +53,20 @@ export default {
         },
         body: JSON.stringify({
           email,
-          listIds: [3],
-          updateEnabled: true,
+          includeListIds: [3],
+          templateId: 1,
+          redirectionUrl: "https://knowmint.davidsokoga.workers.dev/",
         }),
       })
 
       if (!brevoResponse.ok) {
-        console.error("Brevo contact creation failed:", brevoResponse.status, await brevoResponse.text())
-        return json({ ok: false, message: "We couldn't add you just now. Please try again shortly." }, 502)
+        console.error("Brevo double opt-in request failed:", brevoResponse.status, await brevoResponse.text())
+        return json({ ok: false, message: "We couldn't send your confirmation email just now. Please try again shortly." }, 502)
       }
 
       return json({ ok: true })
     } catch (error) {
-      console.error("Newsletter request failed:", error)
+      console.error("Newsletter double opt-in request failed:", error)
       return json({ ok: false, message: "Connection problem. Please try again shortly." }, 502)
     }
   },
