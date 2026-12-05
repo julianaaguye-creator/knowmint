@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 
 const categories = [
   { icon: '✦', title: 'Scholarships', detail: 'Find funding for your next step.', tone: 'mint' },
@@ -24,7 +24,7 @@ export default function App() {
   const [subscribed, setSubscribed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (email.trim()) setSubscribed(true)
   }
