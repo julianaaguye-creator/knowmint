@@ -97,7 +97,12 @@ export default function App() {
 
   async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!email.trim() || subscribing) return
+    if (subscribing) return
+    const normalizedEmail = email.trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setSubscribeError('Please enter a valid email address.')
+      return
+    }
 
     setSubscribing(true)
     setSubscribeError('')
@@ -105,7 +110,7 @@ export default function App() {
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email: normalizedEmail }),
       })
       const result = await response.json() as { ok?: boolean; message?: string }
       if (!response.ok || !result.ok) {
@@ -262,7 +267,7 @@ export default function App() {
         <section className="newsletter-section" id="newsletter">
           <div className="newsletter-decoration">✳</div>
           <div className="newsletter-content"><div className="eyebrow light"><span /> A NOTE WORTH OPENING</div><h2>Stay curious.<br /><em>Stay in the know.</em></h2><p>Get thoughtful updates on opportunities, useful resources and ideas to help you grow.</p>
-            {subscribed ? <div className="success-message">Check your inbox for a confirmation email. Click the link to complete your subscription. ✦</div> : <form className="newsletter-form" onSubmit={handleSubscribe}><label className="sr-only" htmlFor="email">Your email address</label><input id="email" type="email" placeholder="Enter your email address" value={email} onChange={event => setEmail(event.target.value.replace(/\s/g, ''))} autoComplete="email" inputMode="email" required disabled={subscribing} /><button type="submit" disabled={subscribing}>{subscribing ? 'Sending confirmation…' : <>Keep me posted <Arrow /></>}</button></form>}
+            {subscribed ? <div className="success-message">Check your inbox for a confirmation email. Click the link to complete your subscription. ✦</div> : <form className="newsletter-form" onSubmit={handleSubscribe}><label className="sr-only" htmlFor="email">Your email address</label><input id="email" type="text" placeholder="Enter your email address" value={email} onChange={event => setEmail(event.target.value.replace(/\s/g, ''))} autoComplete="email" inputMode="email" required disabled={subscribing} /><button type="submit" disabled={subscribing}>{subscribing ? 'Sending confirmation…' : <>Keep me posted <Arrow /></>}</button></form>}
             {subscribeError && <p role="alert" className="newsletter-error">{subscribeError}</p>}
             <small>By subscribing, you agree to receive Knowmint email updates. Unsubscribe at any time. See our <a href="/privacy">Privacy Policy</a>.</small>
           </div>
