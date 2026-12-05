@@ -76,6 +76,7 @@ function Arrow() {
 }
 
 export default function App() {
+  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -107,17 +108,17 @@ export default function App() {
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? '✕' : '☰'}</button>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-          <a href="#explore" onClick={() => setMenuOpen(false)}>Explore</a>
-          <a href="#opportunities" onClick={() => setMenuOpen(false)}>Opportunities</a>
-          <a href="#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="/#explore" onClick={() => setMenuOpen(false)}>Explore</a>
+          <a href="/#opportunities" onClick={() => setMenuOpen(false)}>Opportunities</a>
+          <a href="/#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
+          <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
         </nav>
         <label className="global-search"><span>⌕</span><input value={globalSearch} onChange={event => setGlobalSearch(event.target.value)} placeholder="Search Knowmint..." aria-label="Search all Knowmint content" /></label>
-        <a className="header-cta" href="#newsletter">Stay in the loop <Arrow /></a>
+        <a className="header-cta" href="/contact">Contact us <Arrow /></a>
       </header>
 
       {globalSearch.trim().length >= 2 && <div className="global-search-panel"><div className="global-search-panel-head"><b>SEARCH RESULTS</b><button onClick={() => setGlobalSearch('')}>Clear ✕</button></div>{searchResults.length ? searchResults.map(result => <button className="global-search-result" key={result.kind + result.id} onClick={() => { if (result.kind === 'Article') { setSelectedArticleId(result.id); setSelectedOpportunityId(null); window.setTimeout(() => document.getElementById('knowledge')?.scrollIntoView({behavior:'smooth'}), 0) } else { setSelectedOpportunityId(result.id); setSelectedArticleId(null); window.setTimeout(() => document.getElementById('opportunities')?.scrollIntoView({behavior:'smooth'}), 0) } setGlobalSearch('') }}><span>{result.kind}</span><b>{result.title}</b><small>{result.detail}</small></button>) : <p className="global-search-empty">No results found. Try a different keyword.</p>}</div>}
-      <main>
+      <main>{currentPath === '/' ? <>
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
@@ -125,7 +126,7 @@ export default function App() {
             <p className="hero-lede">A world of knowledge, opportunities and practical resources — thoughtfully brought together to help you move forward.</p>
             <div className="hero-actions">
               <a className="button button-dark" href="#explore">Explore Knowmint <Arrow /></a>
-              <a className="text-link" href="#about">Get to know us <span>→</span></a>
+              <a className="text-link" href="/about">Get to know us <span>→</span></a>
             </div>
             <div className="hero-note"><div className="avatar-stack"><span>✦</span><span>↗</span><span>＋</span></div><p>For curious minds and ambitious students.</p></div>
           </div>
@@ -245,12 +246,12 @@ export default function App() {
           </div>
           <div className="newsletter-side"><span>KNOWMINT</span><b>Learn.<br />Discover.<br />Grow.</b><i>✦</i></div>
         </section>
-      </main>
+      </> : currentPath === '/about' ? <section className="standalone-page"><div className="eyebrow"><span /> OUR STORY</div><h1>Curiosity deserves<br /><em>a place to grow.</em></h1><p className="standalone-lede">Knowmint brings knowledge, opportunities and practical resources together so students and curious minds can make informed decisions and take meaningful next steps.</p><div className="standalone-panel"><h2>Our mission</h2><p>To make useful information easier to discover, understand and act on — from scholarships and learning resources to digital skills, productivity and student finance.</p><h2>What we believe</h2><p>Good information should be clear, practical and accessible. We aim to publish thoughtful guides, point readers to reliable sources and make opportunities easier to explore.</p><h2>What you can find here</h2><p>Scholarship and opportunity listings, student-focused guides, free learning resources, digital skills pathways and practical ideas for personal growth.</p></div><a className="button button-dark" href="/#explore">Explore Knowmint <Arrow /></a></section> : currentPath === '/contact' ? <section className="standalone-page"><div className="eyebrow"><span /> GET IN TOUCH</div><h1>We’d like to<br /><em>hear from you.</em></h1><p className="standalone-lede">Have a question, spotted an error in a listing, or want to suggest a useful resource? Reach out to the Knowmint team.</p><div className="standalone-panel"><h2>Contact Knowmint</h2><p>For general enquiries, corrections and resource suggestions, email us:</p><a className="contact-email" href="mailto:hello@knowmint.com">hello@knowmint.com ↗</a><p className="contact-note">Please include the page or opportunity you are referring to so we can review your message accurately.</p></div></section> : currentPath === '/privacy' ? <section className="standalone-page"><div className="eyebrow"><span /> YOUR INFORMATION</div><h1>Privacy<br /><em>policy.</em></h1><p className="standalone-lede">This page explains the basic privacy approach for Knowmint. It should be updated as the site adds analytics, newsletter services or other third-party tools.</p><div className="standalone-panel"><h2>Information you provide</h2><p>If you contact us, we receive the information you include in your message. Do not send passwords, financial account details or other sensitive information.</p><h2>Website usage</h2><p>Our hosting provider or future analytics tools may process technical information such as browser type, device information and pages visited. Any analytics or tracking tools should be disclosed here when enabled.</p><h2>External websites</h2><p>Knowmint links to third-party websites and resources. Their privacy practices are governed by their own policies, which you should review before sharing information.</p><h2>Contact</h2><p>Questions about this policy can be sent to hello@knowmint.com.</p></div></section> : currentPath === '/disclaimer' ? <section className="standalone-page"><div className="eyebrow"><span /> IMPORTANT INFORMATION</div><h1>Know before<br /><em>you act.</em></h1><p className="standalone-lede">Knowmint shares educational information, practical guides and summaries of opportunities. Please read this disclaimer before relying on published content.</p><div className="standalone-panel"><h2>Information and accuracy</h2><p>We aim to make content clear and useful, but information can change and errors may occur. Dates, eligibility rules, benefits and application requirements should always be confirmed with the official provider.</p><h2>No guarantee of outcomes</h2><p>Knowmint does not guarantee scholarship awards, admission, employment, income or any other result. Applying is the reader’s responsibility.</p><h2>External links</h2><p>Links to external websites are provided as a convenience. Knowmint does not control or guarantee third-party content, services or policies.</p><h2>Educational content</h2><p>Articles are for general information and learning. They are not a substitute for professional legal, financial, medical or other specialist advice.</p></div></section> : <section className="standalone-page"><div className="eyebrow"><span /> KNOWMINT</div><h1>Page not<br /><em>found.</em></h1><p className="standalone-lede">We couldn’t find the page you were looking for.</p><a className="button button-dark" href="/">Return to homepage <Arrow /></a></section>}</main>
 
       <footer className="footer">
         <a className="brand footer-brand" href="#"><span className="brand-mark"><span>K</span><i>✦</i></span><span className="brand-name">knowmint<span>.</span></span></a>
         <p>A little knowledge can take you a long way.</p>
-        <div className="footer-links"><a href="#explore">Explore</a><a href="#opportunities">Opportunities</a><a href="#knowledge">Knowledge</a><a href="#about">About</a><a href="mailto:hello@knowmint.com">Contact</a></div>
+        <div className="footer-links"><a href="/#explore">Explore</a><a href="/#opportunities">Opportunities</a><a href="/#knowledge">Knowledge</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Knowmint. All rights reserved.</span><span>MADE FOR THE CURIOUS <b>✳</b></span></div>
       </footer>
     </div>
