@@ -211,7 +211,7 @@ export default function App() {
       <footer className="footer">
         <a className="brand footer-brand" href="#"><span className="brand-mark"><span>K</span><i>✦</i></span><span className="brand-name">knowmint<span>.</span></span></a>
         <p>A little knowledge can take you a long way.</p>
-        <div className="footer-links"><a href="#explore">Explore</a><a href="#opportunities">Opportunities</a><a href="#about">About</a><a href="mailto:hello@knowmint.com">Contact</a></div>
+        <div className="footer-links"><a href="#explore">Explore</a><a href="#opportunities">Opportunities</a><a href="#knowledge">Knowledge</a><a href="#about">About</a><a href="mailto:hello@knowmint.com">Contact</a></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Knowmint. All rights reserved.</span><span>MADE FOR THE CURIOUS <b>✳</b></span></div>
       </footer>
     </div>
