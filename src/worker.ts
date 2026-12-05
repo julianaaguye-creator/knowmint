@@ -35,7 +35,7 @@ export default {
     }
 
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : ""
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ ok: false, message: "Please enter a valid email address." }, 400)
     }
 
