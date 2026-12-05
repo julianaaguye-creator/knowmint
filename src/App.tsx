@@ -25,6 +25,8 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [opportunitySearch, setOpportunitySearch] = useState('')
   const [opportunityType, setOpportunityType] = useState('All')
+  const [selectedOpportunityId, setSelectedOpportunityId] = useState<string | null>(null)
+  const selectedOpportunity = opportunities.find(item => item.id === selectedOpportunityId)
 
   function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -102,22 +104,40 @@ export default function App() {
               <p>Explore opportunities selected for Nigerian students, including international programmes open to Nigerians.</p>
               <span>Listings are checked against the provider’s published information. Always read the official requirements before applying.</span>
             </div>
-            <div className="directory-controls">
-              <label className="directory-search"><span>⌕</span><input value={opportunitySearch} onChange={event => setOpportunitySearch(event.target.value)} placeholder="Search scholarships, providers or study levels…" aria-label="Search opportunities" /></label>
-              <div className="directory-filters" aria-label="Filter opportunity type">
-                {['All', 'Scholarship', 'Bursary', 'Internship', 'Grant', 'Competition'].map(type => <button key={type} className={opportunityType === type ? 'filter-chip active' : 'filter-chip'} onClick={() => setOpportunityType(type)}>{type}</button>)}
+            {selectedOpportunity ? <div className="opportunity-detail">
+              <button className="detail-back" onClick={() => setSelectedOpportunityId(null)}>← Back to all opportunities</button>
+              <div className="detail-heading"><span className="directory-type">{selectedOpportunity.type}</span><span className={selectedOpportunity.status === 'Closing soon' ? 'directory-status closing' : 'directory-status'}>{selectedOpportunity.status}</span></div>
+              <h3>{selectedOpportunity.title}</h3><p className="detail-provider">{selectedOpportunity.provider}</p>
+              <p className="detail-lede">{selectedOpportunity.summary}</p>
+              <div className="detail-facts"><div><b>STUDY LEVEL</b>{selectedOpportunity.level}</div><div><b>APPLICATION DEADLINE</b>{selectedOpportunity.deadline}</div><div><b>APPLICATION FEE</b>{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'Free' : 'Check official instructions'}</div></div>
+              <div className="detail-content-grid">
+                <div className="detail-main">
+                  <section><h4>About this opportunity</h4><p>{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'The NNPC Limited / TotalEnergies National Merit Scholarship supports eligible Nigerian undergraduates studying full-time at recognised Nigerian universities. It is intended for qualified students in their first or second year.' : selectedOpportunity.summary}</p></section>
+                  <section><h4>Who can apply?</h4>{selectedOpportunity.id === 'totalenergies-undergraduate' ? <ul><li>Must be a Nigerian citizen.</li><li>Must be a full-time undergraduate at an NUC-accredited university.</li><li>Must be in 100 level or 200 level and meet the academic requirements.</li><li>Applicants in 300 level and above are not eligible.</li><li>Current recipients of a similar oil-and-gas industry scholarship are not eligible.</li></ul> : <p>{selectedOpportunity.note}</p>}</section>
+                  {selectedOpportunity.id === 'totalenergies-undergraduate' && <section><h4>Academic requirements</h4><ul><li>100-level applicants: UTME score of at least 200.</li><li>200-level applicants: minimum CGPA of 2.5 on a 5.0 scale.</li></ul></section>}
+                  <section><h4>Benefits and funding</h4><p>{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'The official portal describes the award as an annual grant. The ₦250,000 amount circulating in some announcements is not confirmed on the official portal, so we are not presenting it as verified.' : 'Please consult the provider’s official programme information for the confirmed award value and coverage.'}</p></section>
+                  <section><h4>How to apply</h4><ol><li>Read the eligibility conditions carefully.</li><li>Prepare the information and documents requested by the provider.</li><li>Open the official application portal using the button below.</li><li>Complete the application and submit it according to the provider’s instructions.</li></ol></section>
+                </div>
+                <aside className="detail-sidebar"><h4>Important information</h4><p><b>Deadline</b><br />{selectedOpportunity.deadline}</p><p><b>Provider</b><br />{selectedOpportunity.provider}</p><p><b>Official source</b><br />{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'NNPC Limited / TotalEnergies scholarship portal' : 'Provider website'}</p><p className="detail-disclaimer">Knowmint summarises opportunity information to help students. Always confirm current requirements and submission instructions on the official website.</p><a className="detail-apply" href={selectedOpportunity.url} target="_blank" rel="noreferrer">Go to official application <Arrow /></a></aside>
               </div>
-            </div>
-            <div className="directory-results">
-              {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).map(item => <article className="directory-card" key={item.id}>
-                <div className="directory-card-top"><span className="directory-type">{item.type}</span><span className={item.status === 'Closing soon' ? 'directory-status closing' : 'directory-status'}>{item.status}</span></div>
-                <h3>{item.title}</h3><p className="directory-provider">{item.provider}</p><p className="directory-summary">{item.summary}</p>
-                <div className="directory-meta"><span><b>LEVEL</b>{item.level}</span><span><b>DEADLINE</b>{item.deadline}</span></div>
-                <p className="directory-note">{item.note}</p>
-                <a className="directory-apply" href={item.url} target="_blank" rel="noreferrer">View official details <Arrow /></a>
-              </article>)}
-              {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).length === 0 && <p className="directory-empty">No opportunities match that search. Try another keyword or filter.</p>}
-            </div>
+            </div> : <>
+              <div className="directory-controls">
+                <label className="directory-search"><span>⌕</span><input value={opportunitySearch} onChange={event => setOpportunitySearch(event.target.value)} placeholder="Search scholarships, providers or study levels…" aria-label="Search opportunities" /></label>
+                <div className="directory-filters" aria-label="Filter opportunity type">
+                  {['All', 'Scholarship', 'Bursary', 'Internship', 'Grant', 'Competition'].map(type => <button key={type} className={opportunityType === type ? 'filter-chip active' : 'filter-chip'} onClick={() => setOpportunityType(type)}>{type}</button>)}
+                </div>
+              </div>
+              <div className="directory-results">
+                {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).map(item => <article className="directory-card" key={item.id}>
+                  <div className="directory-card-top"><span className="directory-type">{item.type}</span><span className={item.status === 'Closing soon' ? 'directory-status closing' : 'directory-status'}>{item.status}</span></div>
+                  <h3>{item.title}</h3><p className="directory-provider">{item.provider}</p><p className="directory-summary">{item.summary}</p>
+                  <div className="directory-meta"><span><b>LEVEL</b>{item.level}</span><span><b>DEADLINE</b>{item.deadline}</span></div>
+                  <p className="directory-note">{item.note}</p>
+                  <button className="directory-apply" onClick={() => { setSelectedOpportunityId(item.id); window.scrollTo({ top: document.getElementById('opportunities')?.offsetTop ?? 0, behavior: 'smooth' }) }}>Read full details <Arrow /></button>
+                </article>)}
+                {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).length === 0 && <p className="directory-empty">No opportunities match that search. Try another keyword or filter.</p>}
+              </div>
+            </>}
             <p className="coming-note">Knowmint is growing its directory. More verified opportunities will be added.</p>
           </div>
         </section>
