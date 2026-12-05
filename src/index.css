@@ -92,3 +92,16 @@
  .article-resources ul{grid-template-columns:1fr}
 }
 @media(min-width:761px) and (max-width:1050px){.global-search{width:165px}.nav{gap:20px}.header{padding-left:25px;padding-right:25px}}
+
+/* Dedicated information pages */
+.standalone-page{max-width:900px;min-height:65vh;margin:0 auto;padding:100px 40px 110px}
+.standalone-page>h1{font:800 clamp(42px,6vw,68px)/1.08 'Plus Jakarta Sans';letter-spacing:-3.5px;color:var(--navy);margin:25px 0 18px}
+.standalone-page>h1 em{font-style:normal;color:#28bd8c}
+.standalone-lede{max-width:690px;font-size:16px;line-height:1.85;color:#6c7b87;margin:0 0 35px}
+.standalone-panel{max-width:760px;background:#f4f8f6;border:1px solid #e4eee9;border-radius:15px;padding:clamp(22px,4vw,38px);margin:0 0 30px}
+.standalone-panel h2{font:800 19px 'Plus Jakarta Sans';color:var(--navy);margin:0 0 10px}
+.standalone-panel h2:not(:first-child){margin-top:28px}
+.standalone-panel p{font-size:13px;line-height:1.9;color:#63747d;margin:0}
+.contact-email{display:inline-block;margin:8px 0 14px;color:#168c68;font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.standalone-panel .contact-note{font-size:11px;color:#829096}
+@media(max-width:760px){.standalone-page{min-height:65vh;padding:70px 23px 80px}.standalone-page>h1{font-size:45px;letter-spacing:-2.5px}.standalone-lede{font-size:14px}.standalone-panel{padding:22px 18px}}
