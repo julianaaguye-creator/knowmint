@@ -17,28 +17,58 @@ const opportunities = [
 
 
 const articles = [
-  { id: 'scholarship-ready', category: 'SCHOLARSHIP GUIDE', readTime: '5 MIN READ', title: 'How to prepare a strong scholarship application', excerpt: 'A practical starting point for finding suitable scholarships, organising your documents and submitting carefully.', sections: [
-    { heading: 'Start with scholarships that fit you', body: 'Do not apply simply because a scholarship is available. Read the eligibility rules first. Check the country, course, study level, academic results, age limits and any financial-need conditions. A good match is more valuable than sending many unsuitable applications.' },
-    { heading: 'Create a simple application folder', body: 'Keep clear digital copies of documents commonly requested, such as your admission letter, student identification, academic records, identification document and a recent photograph. Requirements differ, so only submit what the provider asks for. Use clear file names and check that scans are readable.' },
-    { heading: 'Write a focused personal statement', body: 'Explain what you are studying, what you hope to achieve and why the scholarship matters. Use specific examples from your education, responsibilities, projects or community involvement. Be honest, avoid copied statements and follow the word limit.' },
-    { heading: 'Check everything before submitting', body: 'Review the application for spelling mistakes, missing fields and incorrect contact details. Submit before the deadline rather than waiting until the final hours. Save the confirmation email or application reference if one is provided.' },
-    { heading: 'Protect yourself from scholarship scams', body: 'Use the provider’s official website to confirm the opportunity. Be cautious if someone demands a payment to guarantee selection, asks for your password or pressures you to send sensitive information through an unofficial channel. A listing on Knowmint is a starting point; the provider’s instructions are final.' }
-  ]},
-  { id: 'digital-skills-start', category: 'DIGITAL SKILLS', readTime: '4 MIN READ', title: 'Five digital skills students can start learning for free', excerpt: 'Build useful abilities with a computer or phone, a steady routine and free learning resources.', sections: [
-    { heading: '1. Spreadsheets and data basics', body: 'Learn how to organise information in rows and columns, use simple formulas, sort data and create charts. These skills are useful for school projects, budgets, research and many workplaces.' },
-    { heading: '2. Clear writing and communication', body: 'Practise writing professional emails, short reports and clear explanations. Learn to structure a message, check grammar and adapt your tone to the person receiving it.' },
-    { heading: '3. Research and information literacy', body: 'Learn to find reliable sources, compare claims, check publication dates and identify the original source of information. This is especially important when researching scholarships, health information or academic topics.' },
-    { heading: '4. Design fundamentals', body: 'Try creating simple presentations, posters and social graphics. Focus on readable typography, spacing, contrast and a clear message before learning complex design techniques.' },
-    { heading: '5. AI literacy', body: 'Learn how to ask clear questions of AI tools, verify their answers and protect personal information. Treat AI as an assistant for brainstorming and learning, not as a replacement for your own judgement.' },
-    { heading: 'Make learning consistent', body: 'Choose one skill and practise for 20 to 30 minutes on most days. Complete a small project, such as a personal budget spreadsheet or a one-page presentation, so you have something concrete to show.' }
-  ]},
+  { id: 'scholarship-ready', category: 'SCHOLARSHIP GUIDE', readTime: '6 MIN READ', title: 'How to get scholarships as a Nigerian undergraduate', excerpt: 'Find suitable awards, check eligibility and prepare a stronger application.', sections: [
+    { heading: 'Know what you are eligible for', body: 'Start with your level, course, institution, grades, age and financial circumstances. Some awards are for 100-level students, others require you to have completed a session, and postgraduate scholarships have different rules. Do not assume that every award is open to every undergraduate.' },
+    { heading: 'Where to find genuine opportunities', body: 'Check your university’s student affairs office, faculty notices, official government and foundation websites, and scholarship pages of companies and international organisations. Search the provider’s own website before trusting a forwarded message.' },
+    { heading: 'Prepare your documents early', body: 'Depending on the award, you may need an admission letter, student ID, academic transcript or result, identification, passport photograph, referee details and proof of financial need. Requirements differ. Only upload what the application requests.' },
+    { heading: 'Write a convincing personal statement', body: 'Explain your academic direction, goals, achievements and why the award matters. Use real examples from school, volunteering, leadership, work or personal projects. Be specific and honest. Never copy another applicant’s essay.' },
+    { heading: 'Submit carefully and avoid scams', body: 'Read the instructions twice, check your details and submit before the deadline. Keep your confirmation. Be suspicious of anyone promising guaranteed selection for a fee or asking for passwords. Confirm payment instructions directly with the official provider.' }
+  ], resources: [{label:'Federal Scholarship Board',url:'https://fsbn.com.ng/'},{label:'Commonwealth Scholarships',url:'https://cscuk.fcdo.gov.uk/scholarships/'}] },
+  { id: 'digital-skills-start', category: 'DIGITAL SKILLS', readTime: '7 MIN READ', title: 'Digital skills students can learn and use to earn', excerpt: 'Practical skills to build while in school — from graphic design and spreadsheets to web development and digital marketing.', sections: [
+    { heading: '1. Graphic design', body: 'Create flyers, event posters, presentation slides, simple brand kits and social-media graphics. Start with layout, colour, typography and visual hierarchy. Practise by redesigning a campus event poster or creating a small portfolio.' },
+    { heading: '2. Spreadsheet and data skills', body: 'Learn Excel or Google Sheets: clean data, use formulas, sort and filter records, build budgets and create charts. Later, explore dashboards and tools such as Power BI. These skills are useful in administration, research, finance and information management.' },
+    { heading: '3. Web design and development', body: 'Learn how websites are structured with HTML and CSS, then add JavaScript. Build a personal portfolio, a club website or a simple landing page. Finished projects make your progress visible.' },
+    { heading: '4. Video editing', body: 'Learn to trim clips, add captions, balance audio and tell a clear story. Practise by editing short educational videos, event recaps or product demonstrations. A phone is enough to begin.' },
+    { heading: '5. Digital marketing and social media management', body: 'Learn content planning, audience research, writing captions, basic search engine optimisation and interpreting analytics. Practise by creating a sample monthly content calendar.' },
+    { heading: '6. Writing and virtual assistance', body: 'Build skills in research, proofreading, document formatting, email handling, scheduling and customer communication. Create sample documents and demonstrate accuracy, organisation and reliability.' },
+    { heading: '7. AI and workflow automation', body: 'Learn to use AI tools responsibly for brainstorming, summarising and drafting, then verify important outputs. Later, explore simple automations such as sending form responses to a spreadsheet or sorting enquiries. Never upload confidential information without permission.' },
+    { heading: 'Which skill should you choose?', body: 'Choose one skill that matches your interest, device and available time. Practise consistently and complete two or three small projects. Do not try to learn everything at once. A useful portfolio is stronger evidence than a long list of unfinished courses.' }
+  ], resources: [{label:'Canva Design School',url:'https://www.canva.com/designschool/'},{label:'freeCodeCamp',url:'https://www.freecodecamp.org/learn/'},{label:'Microsoft Learn',url:'https://learn.microsoft.com/training/'}] },
+  { id: 'learn-digital-free', category: 'DIGITAL SKILLS', readTime: '5 MIN READ', title: 'How to learn digital skills without paying', excerpt: 'A practical learning plan using free lessons, hands-on projects and a phone or computer you already have.', sections: [
+    { heading: 'Choose one skill with a clear outcome', body: 'Avoid starting with a vague goal such as “learn tech”. Choose something measurable: design five graphics, build a one-page website, analyse a sample spreadsheet or edit a one-minute video.' },
+    { heading: 'Use free learning materials', body: 'Look for official learning paths, open course materials, tutorials and practice exercises. freeCodeCamp, Khan Academy, Microsoft Learn and Google Skillshop provide free learning content in different areas. Check each course’s terms: free lessons do not always mean a free certificate or exam.' },
+    { heading: 'Follow a simple weekly routine', body: 'Spend a few days learning a concept, then practise it and improve a small project. Keep notes of what you learned and questions you still have. Consistency matters more than long study sessions.' },
+    { heading: 'Build instead of only watching', body: 'If you are learning design, make designs. If you are learning spreadsheets, build a budget or attendance tracker using fictional data. If you are learning coding, publish a small website. Projects expose gaps in your understanding.' },
+    { heading: 'Be careful with “free course” promises', body: 'Some platforms charge for certificates, graded assessments, advanced features or mentorship. Check the price before enrolling. You can develop a real skill without buying a certificate.' }
+  ], resources: [{label:'freeCodeCamp',url:'https://www.freecodecamp.org/'},{label:'Khan Academy',url:'https://www.khanacademy.org/'},{label:'Google Skillshop',url:'https://skillshop.withgoogle.com/'},{label:'Microsoft Learn',url:'https://learn.microsoft.com/training/'}] },
+  { id: 'free-student-websites', category: 'STUDENT RESOURCES', readTime: '7 MIN READ', title: '10 free websites every university student should know', excerpt: 'Useful places to study, practise digital skills, research topics and organise your learning — with notes on what is actually free.', sections: [
+    { heading: '1. Khan Academy — academic foundations', body: 'Use lessons and practice exercises to strengthen mathematics, science, computing and economics. Its core learning content is free.' },
+    { heading: '2. freeCodeCamp — coding and web development', body: 'Follow hands-on lessons in responsive web design, JavaScript and data analysis. Its curriculum and certifications are free.' },
+    { heading: '3. MIT OpenCourseWare — university course materials', body: 'Explore lecture notes, reading lists, assignments and other materials from MIT courses. Materials are free, but this is not enrolment for MIT credit or a certificate.' },
+    { heading: '4. OpenLearn — free short courses', body: 'The Open University’s OpenLearn offers free courses across education, business, health, languages and science. Some courses provide a free statement of participation or digital badge; check each course.' },
+    { heading: '5. Microsoft Learn — technology skills', body: 'Study learning paths on Microsoft technologies, cloud, data, security and AI. Learning content is free; some formal certification exams may cost money.' },
+    { heading: '6. Google Skillshop — Google tools', body: 'Learn how Google products such as Ads and Analytics work. Training and selected product certifications are available at no cost; check each learning path.' },
+    { heading: '7. HubSpot Academy — business and marketing', body: 'Find free lessons and certifications in digital marketing, sales, customer service and content. Check the course page for current certification details.' },
+    { heading: '8. Cisco Networking Academy — networking and cybersecurity', body: 'Explore introductory learning in networking, cybersecurity, programming and related technology subjects. Course availability and badges vary by programme.' },
+    { heading: '9. IBM SkillsBuild — workplace and technology skills', body: 'Access learning paths in technology and professional skills. Some courses offer digital credentials; check the specific course for requirements.' },
+    { heading: '10. Kaggle Learn — data skills', body: 'Practise Python, data visualisation, machine learning and related topics through short, hands-on lessons.' },
+    { heading: 'A note about “free”', body: 'These websites provide free learning content or free access to selected training. Certificates, proctored exams, advanced features and some programmes may have separate conditions or costs. Check the individual course before committing.' }
+  ], resources: [{label:'Khan Academy',url:'https://www.khanacademy.org/'},{label:'freeCodeCamp',url:'https://www.freecodecamp.org/'},{label:'MIT OpenCourseWare',url:'https://ocw.mit.edu/'},{label:'OpenLearn',url:'https://www.open.edu/openlearn/'},{label:'Microsoft Learn',url:'https://learn.microsoft.com/training/'},{label:'Google Skillshop',url:'https://skillshop.withgoogle.com/'},{label:'HubSpot Academy',url:'https://academy.hubspot.com/'},{label:'Cisco Networking Academy',url:'https://www.netacad.com/'},{label:'IBM SkillsBuild',url:'https://skillsbuild.org/'},{label:'Kaggle Learn',url:'https://www.kaggle.com/learn'}] },
   { id: 'student-budget', category: 'STUDENT FINANCE', readTime: '4 MIN READ', title: 'A simple way to manage money as a student', excerpt: 'A realistic budgeting routine to help you understand what comes in, what goes out and what needs attention.', sections: [
     { heading: 'Know what money you have', body: 'List the money you expect to receive, such as allowances, income from work or support for school expenses. Do not budget money that has not been confirmed.' },
-    { heading: 'Separate needs from wants', body: 'Start with essential costs: food, transport, accommodation, data, school materials and other commitments. Then decide what is available for optional spending. The aim is not to remove every enjoyment; it is to make spending intentional.' },
-    { heading: 'Track small expenses', body: 'For two weeks, write down every expense, even small purchases. A notes app or spreadsheet is enough. Reviewing the list can reveal patterns that are easy to miss when spending from memory.' },
+    { heading: 'Separate needs from wants', body: 'Start with essential costs: food, transport, accommodation, data, school materials and other commitments. Then decide what is available for optional spending. The aim is to make spending intentional.' },
+    { heading: 'Track small expenses', body: 'For two weeks, write down every expense, even small purchases. A notes app or spreadsheet is enough. Reviewing the list can reveal patterns that are easy to miss.' },
     { heading: 'Plan for irregular costs', body: 'Some expenses do not happen every week, such as textbooks, project materials, exam fees or travel. Estimate them early and set aside a little at a time when possible.' },
-    { heading: 'Build a small buffer', body: 'If your income allows it, keep a modest amount separate for unexpected needs. Start small and avoid borrowing simply to maintain a savings target. Your budget should reflect your actual circumstances.' }
-  ]}
+    { heading: 'Build a small buffer', body: 'If your income allows it, keep a modest amount separate for unexpected needs. Start small and avoid borrowing simply to maintain a savings target.' }
+  ], resources: [] },
+  { id: 'student-cv', category: 'CAREER GUIDE', readTime: '6 MIN READ', title: 'How to build a CV with no work experience', excerpt: 'Show employers what you can do by presenting your education, projects, volunteering and transferable skills clearly.', sections: [
+    { heading: 'Start with clear contact details', body: 'Include your name, professional email address, phone number and city. Use an email address you check regularly. You do not need to include sensitive personal details.' },
+    { heading: 'Write a short profile', body: 'Use two or three lines to describe what you study, the opportunity you are seeking and a few relevant strengths. Avoid empty claims unless you can support them with examples.' },
+    { heading: 'Make your education visible', body: 'List your institution, programme, expected graduation date and relevant coursework where useful. Include academic achievements accurately.' },
+    { heading: 'Include projects and practical experience', body: 'Class assignments, research projects, personal websites, student association work, volunteering, event planning and family-business responsibilities can demonstrate useful skills. Describe what you did and the result.' },
+    { heading: 'Show skills with evidence', body: 'Group relevant skills such as spreadsheets, writing, design, research, customer service or coding. Mention tools you can actually use and connect them to a project or task.' },
+    { heading: 'Keep the document easy to scan', body: 'For an early-career CV, one or two pages is usually enough. Use consistent headings, readable fonts and bullet points. Tailor the CV to each opportunity, proofread it and save a PDF with a professional filename.' }
+  ], resources: [{label:'Harvard career resume resources',url:'https://careerservices.fas.harvard.edu/channels/resumes-cover-letters/'},{label:'Europass CV guidance',url:'https://europa.eu/europass/en/create-europass-cv'}] }
 ]
 
 function Arrow() {
@@ -49,12 +79,18 @@ export default function App() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [globalSearch, setGlobalSearch] = useState('')
   const [opportunitySearch, setOpportunitySearch] = useState('')
   const [opportunityType, setOpportunityType] = useState('All')
   const [selectedOpportunityId, setSelectedOpportunityId] = useState<string | null>(null)
   const selectedOpportunity = opportunities.find(item => item.id === selectedOpportunityId)
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null)
   const selectedArticle = articles.find(item => item.id === selectedArticleId)
+  const searchTerm = globalSearch.trim().toLowerCase()
+  const searchResults = searchTerm.length < 2 ? [] : [
+    ...opportunities.filter(item => (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary + ' ' + item.note).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.provider + ' · ' + item.level, kind: 'Opportunity' as const })),
+    ...articles.filter(item => (item.title + ' ' + item.excerpt + ' ' + item.category + ' ' + item.sections.map(section => section.heading + ' ' + section.body).join(' ')).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.category + ' · ' + item.readTime, kind: 'Article' as const }))
+  ].slice(0, 8)
 
   function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -76,9 +112,11 @@ export default function App() {
           <a href="#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
         </nav>
+        <label className="global-search"><span>⌕</span><input value={globalSearch} onChange={event => setGlobalSearch(event.target.value)} placeholder="Search Knowmint..." aria-label="Search all Knowmint content" /></label>
         <a className="header-cta" href="#newsletter">Stay in the loop <Arrow /></a>
       </header>
 
+      {globalSearch.trim().length >= 2 && <div className="global-search-panel"><div className="global-search-panel-head"><b>SEARCH RESULTS</b><button onClick={() => setGlobalSearch('')}>Clear ✕</button></div>{searchResults.length ? searchResults.map(result => <button className="global-search-result" key={result.kind + result.id} onClick={() => { if (result.kind === 'Article') { setSelectedArticleId(result.id); setSelectedOpportunityId(null); window.setTimeout(() => document.getElementById('knowledge')?.scrollIntoView({behavior:'smooth'}), 0) } else { setSelectedOpportunityId(result.id); setSelectedArticleId(null); window.setTimeout(() => document.getElementById('opportunities')?.scrollIntoView({behavior:'smooth'}), 0) } setGlobalSearch('') }}><span>{result.kind}</span><b>{result.title}</b><small>{result.detail}</small></button>) : <p className="global-search-empty">No results found. Try a different keyword.</p>}</div>}
       <main>
         <section className="hero">
           <div className="hero-copy">
@@ -181,10 +219,11 @@ export default function App() {
             <div className="article-reader-meta"><span>{selectedArticle.category}</span><span>{selectedArticle.readTime}</span></div>
             <h3>{selectedArticle.title}</h3><p className="article-reader-intro">{selectedArticle.excerpt}</p>
             <div className="article-reader-body">{selectedArticle.sections.map((part,index) => <section key={part.heading}><h4>{part.heading}</h4><p>{part.body}</p></section>)}</div>
+            {selectedArticle.resources.length > 0 && <div className="article-resources"><h4>Explore these resources</h4><ul>{selectedArticle.resources.map(resource => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer">{resource.label} ↗</a></li>)}</ul></div>}
             <div className="article-reader-footer">KNOWMINT · LEARN. DISCOVER. GROW.</div>
           </article> : <div className="article-grid">
             {articles.map((article,index) => <article className="article-card" key={article.id}>
-              <div className={'article-art article-art-'+(index+1)}><span>{index===0?'✦':index===1?'⌘':'₦'}</span><b>{index===0?'BE READY':index===1?'BUILD SKILLS':'SPEND WISELY'}</b><i>KNOWMINT NOTES</i></div>
+              <div className={'article-art article-art-'+(index+1)}><span>{index===0?'✦':index===1?'⌘':index===2?'⌁':index===3?'▤':index===4?'₦':'↗'}</span><b>{index===0?'BE READY':index===1?'BUILD SKILLS':index===2?'LEARN FOR FREE':index===3?'STUDENT TOOLKIT':index===4?'SPEND WISELY':'CAREER READY'}</b><i>KNOWMINT NOTES</i></div>
               <div className="article-card-meta"><span>{article.category}</span><span>{article.readTime}</span></div>
               <h3>{article.title}</h3><p>{article.excerpt}</p>
               <button className="article-read" onClick={() => {setSelectedArticleId(article.id); window.scrollTo({top:document.getElementById('knowledge')?.offsetTop ?? 0,behavior:'smooth'})}}>Read article <Arrow /></button>
