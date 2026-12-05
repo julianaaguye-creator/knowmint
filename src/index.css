@@ -26,3 +26,37 @@
 .detail-apply span{color:var(--mint)}
 .directory-apply{width:100%;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer}
 @media(max-width:760px){.opportunity-detail{padding:20px 16px}.detail-facts{grid-template-columns:1fr;gap:14px}.detail-content-grid{grid-template-columns:1fr;gap:22px}.detail-sidebar{order:-1}.opportunity-detail>h3{font-size:26px}}
+
+
+/* Knowledge library and article reader */
+.knowledge-section{padding-top:105px;padding-bottom:105px}
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.article-card{border:1px solid #e6eeea;border-radius:14px;padding:14px;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}
+.article-card:hover{transform:translateY(-4px);border-color:#a8e8d1}
+.article-art{height:165px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.article-art:before,.article-art:after{content:"";position:absolute;border:1px solid #142b4520;border-radius:50%;width:190px;height:190px}
+.article-art:after{width:130px;height:130px}
+.article-art-1{background:#e3f8ef;color:#168c68}
+.article-art-2{background:#e8effa;color:#536fa6}
+.article-art-3{background:#fff1e4;color:#b47742}
+.article-art>span{font-size:37px;z-index:1}
+.article-art>b{font:800 14px 'Plus Jakarta Sans';letter-spacing:2px;margin-top:7px;z-index:1}
+.article-art>i{position:absolute;bottom:12px;right:13px;font-style:normal;font-size:7px;letter-spacing:1.4px;opacity:.7}
+.article-card-meta,.article-reader-meta{display:flex;justify-content:space-between;gap:8px;margin:19px 2px 10px;color:#238e6c;font-size:8px;font-weight:800;letter-spacing:.8px}
+.article-card-meta span:last-child,.article-reader-meta span:last-child{color:#99a5a7}
+.article-card h3{font:700 18px/1.35 'Plus Jakarta Sans';letter-spacing:-.5px;margin:7px 2px 9px}
+.article-card>p{font-size:11px;line-height:1.75;color:#75848b;margin:0 2px 18px}
+.article-read{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding:13px 2px 3px;border:0;border-top:1px solid #e8efeb;background:transparent;color:#168c68;font-size:10px;font-weight:800;text-align:left;cursor:pointer}
+.article-read span{font-size:16px}
+.knowledge-note{text-align:center;color:#98a5a7;font-size:10px;margin:27px 0 0}
+.article-reader{max-width:900px;margin:auto;border:1px solid #e6eeea;border-radius:16px;padding:clamp(22px,5vw,54px);background:#fff}
+.article-reader .detail-back{margin-bottom:30px}
+.article-reader-meta{justify-content:flex-start;gap:18px;margin:0 0 16px}
+.article-reader>h3{font:800 clamp(28px,4.2vw,46px)/1.15 'Plus Jakarta Sans';letter-spacing:-1.8px;color:var(--navy);max-width:760px;margin:0}
+.article-reader-intro{font-size:15px;line-height:1.8;color:#6d7d85;max-width:740px;margin:20px 0 34px}
+.article-reader-body{max-width:720px}
+.article-reader-body section{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid #e9efec}
+.article-reader-body h4{font:800 18px 'Plus Jakarta Sans';color:var(--navy);margin:0 0 10px}
+.article-reader-body p{font-size:13px;line-height:1.95;color:#63747d;margin:0}
+.article-reader-footer{font-size:8px;font-weight:800;letter-spacing:1.5px;color:#269d78;margin-top:28px}
+@media(max-width:760px){.knowledge-section{padding-top:75px;padding-bottom:75px}.article-grid{grid-template-columns:1fr;gap:13px}.article-card{padding:12px}.article-art{height:145px}.article-reader{padding:22px 17px}.article-reader-intro{font-size:13px}.article-reader-body p{font-size:12px}}
