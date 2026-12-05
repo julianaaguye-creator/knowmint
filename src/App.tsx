@@ -10,9 +10,9 @@ const categories = [
 ]
 
 const opportunities = [
-  { tag: 'SCHOLARSHIP', title: 'Your next opportunity could change everything.', copy: 'Explore funding opportunities and take the next step with confidence.', meta: 'Funding & education', icon: '✦' },
-  { tag: 'DIGITAL SKILLS', title: 'Skills that turn curiosity into capability.', copy: 'Discover practical ways to build relevant skills for a changing world.', meta: 'Learn & build', icon: '⌘' },
-  { tag: 'STUDENT LIFE', title: 'Make your student years count.', copy: 'Useful ideas for managing your time, money and learning journey.', meta: 'Student resources', icon: '↗' },
+  { id: 'totalenergies-undergraduate', type: 'Scholarship', title: 'NNPC Limited / TotalEnergies National Merit Scholarship', provider: 'NNPC Limited / TotalEnergies', summary: 'Annual scholarship grant for eligible first-year and second-year full-time Nigerian undergraduates.', level: 'Undergraduate · 100L–200L', deadline: '7 December 2026', deadlineSort: '2026-12-07', status: 'Closing soon', url: 'https://csr-ngscholarship.totalenergies.com/scholarships/', note: 'Confirm the full eligibility rules on the official portal before applying.' },
+  { id: 'femi-bewaji', type: 'Scholarship', title: 'Femi Bewaji Foundation Undergraduate Scholarship', provider: 'Femi Bewaji Foundation', summary: 'Tuition and compulsory-fee support for eligible Nigerian undergraduates at public universities, with an internship opportunity.', level: 'Undergraduate · Not for fresh students', deadline: '8 January 2027', deadlineSort: '2027-01-08', status: 'Open', url: 'https://www.femibewajifoundation.org/programs/undergraduate', note: 'Applicants must be aged 15–24, have completed at least one academic session, meet the CGPA threshold and demonstrate financial need.' },
+  { id: 'totalenergies-international', type: 'Scholarship', title: 'NNPC Limited / TotalEnergies International Scholarship', provider: 'NNPC Limited / TotalEnergies', summary: 'Full-board scholarship opportunity for young Nigerian graduates pursuing a master’s degree in France.', level: 'Postgraduate · Master’s', deadline: '31 January 2027', deadlineSort: '2027-01-31', status: 'Open', url: 'https://csr-ngscholarship.totalenergies.com/scholarships/', note: 'Check the official portal for the full programme requirements and application instructions.' },
 ]
 
 function Arrow() {
@@ -23,6 +23,8 @@ export default function App() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [opportunitySearch, setOpportunitySearch] = useState('')
+  const [opportunityType, setOpportunityType] = useState('All')
 
   function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -96,14 +98,27 @@ export default function App() {
               <div><div className="eyebrow light"><span /> OPEN A NEW DOOR</div><h2>Good things happen<br />when you <em>look closer.</em></h2></div>
               <p>Ideas, guides and opportunities worth knowing about. Your next discovery might be right here.</p>
             </div>
-            <div className="opportunity-grid">
-              {opportunities.map((item, index) => <article className={'opportunity-card opportunity-' + index} key={item.tag}>
-                <div className="opportunity-top"><span>{item.tag}</span><b>{item.icon}</b></div>
-                <div><h3>{item.title}</h3><p>{item.copy}</p></div>
-                <div className="opportunity-bottom"><span>{item.meta}</span><a href="#resources" aria-label={'Explore ' + item.tag}>↗</a></div>
-              </article>)}
+            <div className="directory-intro">
+              <p>Explore opportunities selected for Nigerian students, including international programmes open to Nigerians.</p>
+              <span>Listings are checked against the provider’s published information. Always read the official requirements before applying.</span>
             </div>
-            <p className="coming-note">A growing library of useful discoveries. More coming soon.</p>
+            <div className="directory-controls">
+              <label className="directory-search"><span>⌕</span><input value={opportunitySearch} onChange={event => setOpportunitySearch(event.target.value)} placeholder="Search scholarships, providers or study levels…" aria-label="Search opportunities" /></label>
+              <div className="directory-filters" aria-label="Filter opportunity type">
+                {['All', 'Scholarship', 'Bursary', 'Internship', 'Grant', 'Competition'].map(type => <button key={type} className={opportunityType === type ? 'filter-chip active' : 'filter-chip'} onClick={() => setOpportunityType(type)}>{type}</button>)}
+              </div>
+            </div>
+            <div className="directory-results">
+              {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).map(item => <article className="directory-card" key={item.id}>
+                <div className="directory-card-top"><span className="directory-type">{item.type}</span><span className={item.status === 'Closing soon' ? 'directory-status closing' : 'directory-status'}>{item.status}</span></div>
+                <h3>{item.title}</h3><p className="directory-provider">{item.provider}</p><p className="directory-summary">{item.summary}</p>
+                <div className="directory-meta"><span><b>LEVEL</b>{item.level}</span><span><b>DEADLINE</b>{item.deadline}</span></div>
+                <p className="directory-note">{item.note}</p>
+                <a className="directory-apply" href={item.url} target="_blank" rel="noreferrer">View official details <Arrow /></a>
+              </article>)}
+              {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).length === 0 && <p className="directory-empty">No opportunities match that search. Try another keyword or filter.</p>}
+            </div>
+            <p className="coming-note">Knowmint is growing its directory. More verified opportunities will be added.</p>
           </div>
         </section>
 
