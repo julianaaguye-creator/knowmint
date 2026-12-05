@@ -15,6 +15,32 @@ const opportunities = [
   { id: 'totalenergies-international', type: 'Scholarship', title: 'NNPC Limited / TotalEnergies International Scholarship', provider: 'NNPC Limited / TotalEnergies', summary: 'Full-board scholarship opportunity for young Nigerian graduates pursuing a master’s degree in France.', level: 'Postgraduate · Master’s', deadline: '31 January 2027', deadlineSort: '2027-01-31', status: 'Open', url: 'https://csr-ngscholarship.totalenergies.com/scholarships/', note: 'Check the official portal for the full programme requirements and application instructions.' },
 ]
 
+
+const articles = [
+  { id: 'scholarship-ready', category: 'SCHOLARSHIP GUIDE', readTime: '5 MIN READ', title: 'How to prepare a strong scholarship application', excerpt: 'A practical starting point for finding suitable scholarships, organising your documents and submitting carefully.', sections: [
+    { heading: 'Start with scholarships that fit you', body: 'Do not apply simply because a scholarship is available. Read the eligibility rules first. Check the country, course, study level, academic results, age limits and any financial-need conditions. A good match is more valuable than sending many unsuitable applications.' },
+    { heading: 'Create a simple application folder', body: 'Keep clear digital copies of documents commonly requested, such as your admission letter, student identification, academic records, identification document and a recent photograph. Requirements differ, so only submit what the provider asks for. Use clear file names and check that scans are readable.' },
+    { heading: 'Write a focused personal statement', body: 'Explain what you are studying, what you hope to achieve and why the scholarship matters. Use specific examples from your education, responsibilities, projects or community involvement. Be honest, avoid copied statements and follow the word limit.' },
+    { heading: 'Check everything before submitting', body: 'Review the application for spelling mistakes, missing fields and incorrect contact details. Submit before the deadline rather than waiting until the final hours. Save the confirmation email or application reference if one is provided.' },
+    { heading: 'Protect yourself from scholarship scams', body: 'Use the provider’s official website to confirm the opportunity. Be cautious if someone demands a payment to guarantee selection, asks for your password or pressures you to send sensitive information through an unofficial channel. A listing on Knowmint is a starting point; the provider’s instructions are final.' }
+  ]},
+  { id: 'digital-skills-start', category: 'DIGITAL SKILLS', readTime: '4 MIN READ', title: 'Five digital skills students can start learning for free', excerpt: 'Build useful abilities with a computer or phone, a steady routine and free learning resources.', sections: [
+    { heading: '1. Spreadsheets and data basics', body: 'Learn how to organise information in rows and columns, use simple formulas, sort data and create charts. These skills are useful for school projects, budgets, research and many workplaces.' },
+    { heading: '2. Clear writing and communication', body: 'Practise writing professional emails, short reports and clear explanations. Learn to structure a message, check grammar and adapt your tone to the person receiving it.' },
+    { heading: '3. Research and information literacy', body: 'Learn to find reliable sources, compare claims, check publication dates and identify the original source of information. This is especially important when researching scholarships, health information or academic topics.' },
+    { heading: '4. Design fundamentals', body: 'Try creating simple presentations, posters and social graphics. Focus on readable typography, spacing, contrast and a clear message before learning complex design techniques.' },
+    { heading: '5. AI literacy', body: 'Learn how to ask clear questions of AI tools, verify their answers and protect personal information. Treat AI as an assistant for brainstorming and learning, not as a replacement for your own judgement.' },
+    { heading: 'Make learning consistent', body: 'Choose one skill and practise for 20 to 30 minutes on most days. Complete a small project, such as a personal budget spreadsheet or a one-page presentation, so you have something concrete to show.' }
+  ]},
+  { id: 'student-budget', category: 'STUDENT FINANCE', readTime: '4 MIN READ', title: 'A simple way to manage money as a student', excerpt: 'A realistic budgeting routine to help you understand what comes in, what goes out and what needs attention.', sections: [
+    { heading: 'Know what money you have', body: 'List the money you expect to receive, such as allowances, income from work or support for school expenses. Do not budget money that has not been confirmed.' },
+    { heading: 'Separate needs from wants', body: 'Start with essential costs: food, transport, accommodation, data, school materials and other commitments. Then decide what is available for optional spending. The aim is not to remove every enjoyment; it is to make spending intentional.' },
+    { heading: 'Track small expenses', body: 'For two weeks, write down every expense, even small purchases. A notes app or spreadsheet is enough. Reviewing the list can reveal patterns that are easy to miss when spending from memory.' },
+    { heading: 'Plan for irregular costs', body: 'Some expenses do not happen every week, such as textbooks, project materials, exam fees or travel. Estimate them early and set aside a little at a time when possible.' },
+    { heading: 'Build a small buffer', body: 'If your income allows it, keep a modest amount separate for unexpected needs. Start small and avoid borrowing simply to maintain a savings target. Your budget should reflect your actual circumstances.' }
+  ]}
+]
+
 function Arrow() {
   return <span aria-hidden="true">↗</span>
 }
@@ -27,6 +53,8 @@ export default function App() {
   const [opportunityType, setOpportunityType] = useState('All')
   const [selectedOpportunityId, setSelectedOpportunityId] = useState<string | null>(null)
   const selectedOpportunity = opportunities.find(item => item.id === selectedOpportunityId)
+  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null)
+  const selectedArticle = articles.find(item => item.id === selectedArticleId)
 
   function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -45,7 +73,7 @@ export default function App() {
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
           <a href="#explore" onClick={() => setMenuOpen(false)}>Explore</a>
           <a href="#opportunities" onClick={() => setMenuOpen(false)}>Opportunities</a>
-          <a href="#resources" onClick={() => setMenuOpen(false)}>Resources</a>
+          <a href="#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
         </nav>
         <a className="header-cta" href="#newsletter">Stay in the loop <Arrow /></a>
@@ -140,6 +168,29 @@ export default function App() {
             </>}
             <p className="coming-note">Knowmint is growing its directory. More verified opportunities will be added.</p>
           </div>
+        </section>
+
+
+        <section className="section knowledge-section" id="knowledge">
+          <div className="section-heading">
+            <div><div className="eyebrow"><span /> THE KNOWMINT LIBRARY</div><h2>Knowledge worth<br /><em>taking with you.</em></h2></div>
+            <p>Practical guides to help you learn, make informed decisions and take your next step with confidence.</p>
+          </div>
+          {selectedArticle ? <article className="article-reader">
+            <button className="detail-back" onClick={() => setSelectedArticleId(null)}>← Back to all articles</button>
+            <div className="article-reader-meta"><span>{selectedArticle.category}</span><span>{selectedArticle.readTime}</span></div>
+            <h3>{selectedArticle.title}</h3><p className="article-reader-intro">{selectedArticle.excerpt}</p>
+            <div className="article-reader-body">{selectedArticle.sections.map((part,index) => <section key={part.heading}><h4>{part.heading}</h4><p>{part.body}</p></section>)}</div>
+            <div className="article-reader-footer">KNOWMINT · LEARN. DISCOVER. GROW.</div>
+          </article> : <div className="article-grid">
+            {articles.map((article,index) => <article className="article-card" key={article.id}>
+              <div className={'article-art article-art-'+(index+1)}><span>{index===0?'✦':index===1?'⌘':'₦'}</span><b>{index===0?'BE READY':index===1?'BUILD SKILLS':'SPEND WISELY'}</b><i>KNOWMINT NOTES</i></div>
+              <div className="article-card-meta"><span>{article.category}</span><span>{article.readTime}</span></div>
+              <h3>{article.title}</h3><p>{article.excerpt}</p>
+              <button className="article-read" onClick={() => {setSelectedArticleId(article.id); window.scrollTo({top:document.getElementById('knowledge')?.offsetTop ?? 0,behavior:'smooth'})}}>Read article <Arrow /></button>
+            </article>)}
+          </div>}
+          <p className="knowledge-note">Fresh, practical guides for students and curious minds. More articles will be added as the library grows.</p>
         </section>
 
         <section className="section resources-section" id="resources">
