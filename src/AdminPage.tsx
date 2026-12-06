@@ -35,6 +35,12 @@ export default function AdminPage() {
 
   if (!authorized) return <section className="admin-gate"><div className="admin-gate-card"><div className="admin-crown">!</div><span className="admin-kicker">ACCESS RESTRICTED</span><h1>This area is<br /><em>for administrators.</em></h1><p>{error || 'This account does not have administrator permissions.'}</p><a className="admin-primary" href="/">Return to Knowmint ↗</a><button className="admin-text-button" onClick={() => signOut()}>Sign out</button></div></section>
 
+  const adminPath = window.location.pathname.replace(/\\/$/, '') || '/admin'
+  if (adminPath !== '/admin') {
+    const sectionName = adminPath.split('/').pop()?.replace(/-/g, ' ') || 'this section'
+    return <div className="admin-shell"><aside className="admin-sidebar"><a className="admin-brand" href="/"><span className="admin-brand-mark">K<span>✦</span></span><span>knowmint<small>COMMAND CENTRE</small></span></a><div className="admin-side-label">WORKSPACE</div><a className="admin-side-link" href="/admin">▦ &nbsp; Overview</a></aside><main className="admin-main"><header className="admin-topbar"><div><span className="admin-kicker">KNOWMINT / ADMINISTRATION</span><h2>{sectionName}</h2></div><a className="admin-primary" href="/admin">← Back to overview</a></header><section className="admin-gate"><div className="admin-gate-card"><div className="admin-crown">✦</div><span className="admin-kicker">MODULE IN DEVELOPMENT</span><h1>{sectionName}<br /><em>coming next.</em></h1><p>Your administrator access is active. This management module is being connected to the Knowmint database and will appear here when it is ready.</p><a className="admin-primary" href="/admin">Return to Command Centre ↗</a></div></section></main></div>
+  }
+
   const displayName = String(user.user_metadata?.full_name || 'Knowmint Founder').trim()
   const initials = displayName.split(/\s+/).slice(0, 2).map((part: string) => part[0]?.toUpperCase()).join('') || 'K'
 
