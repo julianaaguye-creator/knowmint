@@ -18,6 +18,16 @@ export default function AccountPage() {
   const [errorMessage, setErrorMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [recoveryMode, setRecoveryMode] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  useEffect(() => {
+    if (!user) { setIsAdmin(false); return }
+    let active = true
+    supabase.rpc('is_admin').then(({ data }) => {
+      if (active) setIsAdmin(data === true)
+    })
+    return () => { active = false }
+  }, [user])
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(event => {
@@ -92,13 +102,24 @@ export default function AccountPage() {
   if (loading) return <section className="account-page"><div className="account-card"><p>Checking your account…</p></div></section>
 
   if (user) {
+    const displayName = String(user.user_metadata?.full_name || 'Knowmint member')
     return (
       <section className="account-page">
         <div className="account-card account-signed-in">
-          <div className="eyebrow"><span /> YOUR KNOWMINT ACCOUNT</div>
-          <h1>Welcome<br /><em>back.</em></h1>
-          <p>You are signed in as <strong>{user.email}</strong>.</p>
-          <a className="button button-dark" href="/student-hub">Open my student hub ↗</a>
+          {isAdmin ? <>
+            <div className="founder-account-mark">K<span>✦</span></div>
+            <div className="founder-account-label">♛ &nbsp; KNOWMINT FOUNDER</div>
+            <h1>Welcome,<br /><em>{displayName.split(' ')[0]}.</em></h1>
+            <p>You are signed in as <strong>{user.email}</strong>.</p>
+            <div className="founder-account-badge"><span>✦</span> SUPER ADMINISTRATOR <small>FULL PLATFORM ACCESS</small></div>
+            <a className="button button-dark founder-account-button" href="/admin">Enter Command Centre ↗</a>
+            <a className="founder-student-link" href="/student-hub">Open student experience ↗</a>
+          </> : <>
+            <div className="eyebrow"><span /> YOUR KNOWMINT ACCOUNT</div>
+            <h1>Welcome<br /><em>back.</em></h1>
+            <p>You are signed in as <strong>{user.email}</strong>.</p>
+            <a className="button button-dark" href="/student-hub">Open my student hub ↗</a>
+          </>}
           <button className="account-secondary" onClick={async () => { await supabase.auth.signOut(); window.location.href = '/' }}>Sign out</button>
         </div>
       </section>
