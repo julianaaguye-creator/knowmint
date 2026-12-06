@@ -105,3 +105,124 @@
 .contact-email{display:inline-block;margin:8px 0 14px;color:#168c68;font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .standalone-panel .contact-note{font-size:11px;color:#829096}
 @media(max-width:760px){.standalone-page{min-height:65vh;padding:70px 23px 80px}.standalone-page>h1{font-size:45px;letter-spacing:-2.5px}.standalone-lede{font-size:14px}.standalone-panel{padding:22px 18px}}
+
+
+/* Knowmint Student Success Hub */
+.hub-promo-section{max-width:1160px;margin:0 auto;padding:100px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.hub-promo-copy h2,.hub-section-heading h2{font:800 clamp(36px,4.5vw,54px)/1.12 'Plus Jakarta Sans';letter-spacing:-2.6px;color:var(--navy);margin:18px 0}
+.hub-promo-copy h2 em,.hub-section-heading h2 em{font-style:normal;color:#28bd8c}
+.hub-promo-copy>p{max-width:500px;color:#72818a;font-size:13px;line-height:1.9;margin:0 0 26px}
+.hub-promo-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hub-promo-points>div{min-height:115px;border:1px solid #e5eee9;border-radius:12px;padding:19px;display:flex;flex-direction:column;justify-content:space-between}
+.hub-promo-points b{font:800 21px 'Plus Jakarta Sans';color:#28bd8c}
+.hub-promo-points span{font-size:11px;line-height:1.5;color:#526875;font-weight:700}
+.hub-page{background:#f7faf8;min-height:80vh;padding-bottom:90px}
+.hub-hero{background:var(--navy);color:#fff;padding:78px max(calc((100% - 1080px)/2),40px) 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:center}
+.hub-hero h1{font:800 clamp(40px,5vw,62px)/1.08 'Plus Jakarta Sans';letter-spacing:-3.4px;margin:22px 0 18px}
+.hub-hero h1 em{font-style:normal;color:var(--mint)}
+.hub-hero-copy>p{max-width:590px;color:#c0cdd0;font-size:14px;line-height:1.9;margin:0 0 27px}
+.hub-primary-button{display:inline-flex;align-items:center;gap:22px;background:var(--mint);color:#123b35;border-radius:30px;padding:15px 20px;font-size:11px;font-weight:800}
+.hub-primary-button span{font-size:17px}
+.hub-stat-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hub-stat-panel>div{min-height:112px;padding:20px;border:1px solid #ffffff25;background:#ffffff0b;border-radius:12px;display:flex;flex-direction:column;justify-content:center}
+.hub-stat-panel strong{font:800 30px 'Plus Jakarta Sans';color:var(--mint)}
+.hub-stat-panel span{font-size:10px;line-height:1.5;color:#c3d1d2;margin-top:5px}
+.hub-page-inner{max-width:1160px;margin:auto;padding:48px 40px 0}
+.hub-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:#edf4f0;border-radius:12px;margin-bottom:45px}
+.hub-tabs button{border:0;background:transparent;color:#64767b;padding:12px 16px;border-radius:8px;font-size:10px;font-weight:800;cursor:pointer}
+.hub-tabs button.active{background:#fff;color:#168c68;box-shadow:0 3px 12px #142b450d}
+.hub-tabs button span{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:20px;background:#e3f8ef;margin-left:5px}
+.hub-content{min-height:500px}
+.hub-section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.hub-section-heading h2{font-size:43px;margin:15px 0 0}
+.hub-section-heading>p{max-width:370px;color:#71818a;font-size:12px;line-height:1.85;margin:0 0 5px}
+.hub-profile-layout{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr);gap:22px;align-items:start}
+.hub-profile-form,.hub-match-panel,.hub-tracker-card,.hub-challenge-card,.hub-community-card{background:#fff;border:1px solid #e4ede8;border-radius:14px;padding:24px}
+.hub-profile-form{display:flex;flex-direction:column;gap:15px}
+.hub-profile-form label,.hub-tracker-controls label,.hub-notes-label{display:flex;flex-direction:column;gap:7px;color:#405965;font-size:10px;font-weight:800}
+.hub-profile-form input,.hub-profile-form select,.hub-tracker-controls input,.hub-tracker-controls select,.hub-notes-label textarea{width:100%;min-width:0;border:1px solid #dfe9e4;border-radius:8px;background:#fbfdfc;color:var(--navy);padding:12px;font:inherit;font-size:11px;outline-color:#8bdcc0}
+.hub-profile-form small{font-size:9px;line-height:1.6;color:#879499}
+.hub-save-button,.hub-empty button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:14px;font-size:10px;font-weight:800;cursor:pointer}
+.hub-match-panel{padding:25px}
+.hub-match-panel-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#839294;font-size:8px;letter-spacing:1px;font-weight:800}
+.hub-match-panel-top b{color:#168c68;background:#e8f8ef;border-radius:20px;padding:8px 10px}
+.hub-match-panel>h3{font:800 23px 'Plus Jakarta Sans';letter-spacing:-.7px;color:var(--navy);margin:23px 0 7px}
+.hub-match-panel>p{font-size:10px;line-height:1.7;color:#819096;margin:0 0 18px}
+.hub-match-card{border:1px solid #e8efeb;border-radius:10px;padding:18px;margin-top:12px}
+.hub-match-card-meta{display:flex;justify-content:space-between;gap:10px;font-size:8px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#168c68}
+.hub-match-card-meta .closing{color:#a75d17}
+.hub-match-card h4{font:800 16px/1.4 'Plus Jakarta Sans';color:var(--navy);margin:14px 0 5px}
+.hub-match-card>p{font-size:10px;line-height:1.7;color:#6e8088;margin:10px 0}
+.hub-match-card .hub-provider{font-weight:700;color:#849398;margin:0}
+.hub-match-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px 0;border-top:1px solid #edf1ee;border-bottom:1px solid #edf1ee;margin:12px 0}
+.hub-match-facts span{font-size:10px;color:#526875}
+.hub-match-facts b{display:block;font-size:8px;color:#91a09f;letter-spacing:.8px;margin-bottom:4px}
+.hub-match-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hub-match-actions a,.hub-match-actions button,.hub-tracker-footer a{font-size:9px;font-weight:800;color:#168c68}
+.hub-match-actions button{border:0;background:#e8f8ef;padding:10px 12px;border-radius:7px;cursor:pointer}
+.hub-eligibility{margin-top:13px;border-top:1px solid #edf1ee;padding-top:12px}
+.hub-eligibility summary{font-size:9px;color:#168c68;font-weight:800;cursor:pointer}
+.hub-eligibility p{font-size:10px;line-height:1.7;color:#71818a}
+.hub-disclaimer,.hub-local-note{font-size:9px;line-height:1.7;color:#8a989b;margin:17px 0 0}
+.hub-empty{padding:35px;border:1px dashed #cadbd2;border-radius:12px;text-align:center}
+.hub-empty h3{font:800 18px 'Plus Jakarta Sans';color:var(--navy)}
+.hub-empty p{max-width:520px;margin:10px auto 18px;color:#75858b;font-size:11px;line-height:1.8}
+.hub-empty>a{font-size:10px;font-weight:800;color:#168c68}
+.hub-tracker-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hub-tracker-card{padding:22px}
+.hub-tracker-title{display:flex;justify-content:space-between;gap:15px}
+.hub-tracker-title>div>span{font-size:8px;color:#168c68;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.hub-tracker-title h3{font:800 16px/1.4 'Plus Jakarta Sans';color:var(--navy);margin:8px 0}
+.hub-tracker-title p{font-size:10px;color:#839196;margin:0}
+.hub-tracker-title>button{align-self:flex-start;border:0;background:#fff1ed;color:#b45e4a;border-radius:6px;padding:8px 10px;font-size:9px;font-weight:800;cursor:pointer}
+.hub-tracker-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.hub-tracker-footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #edf1ee;margin-top:17px;padding-top:13px;color:#96a1a3;font-size:8px}
+.hub-challenge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.hub-challenge-card{padding:23px}
+.hub-challenge-top{display:flex;justify-content:space-between;align-items:center}
+.hub-challenge-top>span{font:800 22px 'Plus Jakarta Sans';color:#28bd8c}
+.hub-challenge-top>b{font-size:8px;letter-spacing:1px;color:#7e9290}
+.hub-challenge-card h3{font:800 19px/1.35 'Plus Jakarta Sans';color:var(--navy);margin:20px 0 5px}
+.hub-challenge-time{font-size:9px!important;color:#168c68!important;font-weight:800}
+.hub-challenge-card>p{font-size:11px;line-height:1.8;color:#71818a}
+.hub-challenge-outcome{display:flex;flex-direction:column;gap:5px;padding:13px;background:#f0f7f3;border-radius:8px;color:#536c70;font-size:10px;line-height:1.6;margin:17px 0}
+.hub-challenge-outcome b{font-size:8px;letter-spacing:1px;color:#168c68}
+.hub-notes-label{margin:15px 0}
+.hub-notes-label textarea{min-height:72px;resize:vertical;font-weight:400;line-height:1.6}
+.hub-complete-button{width:100%;border:1px solid #cbded4;background:#fff;color:#168c68;border-radius:8px;padding:12px;font-size:9px;font-weight:800;cursor:pointer}
+.hub-complete-button.done{background:#e7f8ef;border-color:#a8e8d1}
+.hub-community-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.hub-community-card{padding:25px;display:flex;flex-direction:column;align-items:flex-start}
+.hub-community-feature{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hub-community-icon{font-size:26px;color:#28bd8c;margin-bottom:18px}
+.hub-community-card .eyebrow{font-size:8px;letter-spacing:1.1px}
+.hub-community-card h3{font:800 19px/1.35 'Plus Jakarta Sans';color:var(--navy);margin:14px 0}
+.hub-community-feature h3{color:#fff}
+.hub-community-card p{font-size:10px;line-height:1.8;color:#74848a;margin:0 0 20px}
+.hub-community-feature p{color:#c1d0d1}
+.hub-community-card>a{margin-top:auto;color:#168c68;font-size:9px;font-weight:800}
+.hub-community-feature>a{color:var(--mint)}
+.hub-community-note{margin-top:18px;padding:18px 20px;border:1px solid #e4ede8;border-radius:10px;background:#fff;color:#75858a;font-size:10px;line-height:1.8}
+.hub-community-note b{color:var(--navy)}
+@media(max-width:760px){
+ .hub-promo-section{padding:70px 22px;grid-template-columns:1fr;gap:28px}
+ .hub-promo-copy h2{font-size:39px;letter-spacing:-2px}
+ .hub-promo-points{gap:9px}
+ .hub-promo-points>div{min-height:105px;padding:14px}
+ .hub-hero{padding:58px 23px;grid-template-columns:1fr;gap:30px}
+ .hub-hero h1{font-size:43px;letter-spacing:-2.4px}
+ .hub-hero-copy>p{font-size:12px}
+ .hub-stat-panel>div{min-height:90px;padding:15px}
+ .hub-stat-panel strong{font-size:25px}
+ .hub-page-inner{padding:28px 16px 0}
+ .hub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:30px}
+ .hub-tabs button{padding:12px 7px;font-size:9px}
+ .hub-section-heading{display:block}
+ .hub-section-heading h2{font-size:36px}
+ .hub-section-heading>p{margin-top:15px}
+ .hub-profile-layout,.hub-tracker-list,.hub-challenge-grid,.hub-community-grid{grid-template-columns:1fr}
+ .hub-profile-form,.hub-match-panel,.hub-tracker-card,.hub-challenge-card,.hub-community-card{padding:19px}
+ .hub-match-panel-top{align-items:flex-start;flex-direction:column}
+ .hub-tracker-controls{grid-template-columns:1fr}
+ .hub-tracker-footer{flex-direction:column}
+}
