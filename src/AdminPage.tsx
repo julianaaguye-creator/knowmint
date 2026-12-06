@@ -7,6 +7,7 @@ import LearningResourcesManager from './LearningResourcesManager'
 import StudentsManager from './StudentsManager'
 import NewsletterManager from './NewsletterManager'
 import AdminSecurityManager from './AdminSecurityManager'
+import AnalyticsManager from './AnalyticsManager'
 
 export default function AdminPage() {
   const { user, loading, signOut } = useAuth()
@@ -48,6 +49,7 @@ export default function AdminPage() {
   if (adminPath === '/admin/students') return <StudentsManager />
   if (adminPath === '/admin/newsletter') return <NewsletterManager />
   if (adminPath === '/admin/settings') return <AdminSecurityManager />
+  if (adminPath === '/admin/analytics') return <AnalyticsManager />
   if (adminPath !== '/admin') {
     const sectionName = adminPath.split('/').pop()?.replace(/-/g, ' ') || 'this section'
     return <div className="admin-shell"><aside className="admin-sidebar"><a className="admin-brand" href="/"><span className="admin-brand-mark">K<span>✦</span></span><span>knowmint<small>COMMAND CENTRE</small></span></a><div className="admin-side-label">WORKSPACE</div><a className="admin-side-link" href="/admin">▦ &nbsp; Overview</a></aside><main className="admin-main"><header className="admin-topbar"><div><span className="admin-kicker">KNOWMINT / ADMINISTRATION</span><h2>{sectionName}</h2></div><a className="admin-primary" href="/admin">← Back to overview</a></header><section className="admin-gate"><div className="admin-gate-card"><div className="admin-crown">✦</div><span className="admin-kicker">MODULE IN DEVELOPMENT</span><h1>{sectionName}<br /><em>coming next.</em></h1><p>Your administrator access is active. This management module is being connected to the Knowmint database and will appear here when it is ready.</p><a className="admin-primary" href="/admin">Return to Command Centre ↗</a></div></section></main></div>
@@ -61,6 +63,7 @@ export default function AdminPage() {
       <a className="admin-brand" href="/"><span className="admin-brand-mark">K<span>✦</span></span><span>knowmint<small>COMMAND CENTRE</small></span></a>
       <div className="admin-side-label">WORKSPACE</div>
       <a className="admin-side-link active" href="/admin"><span>▦</span> Overview</a>
+      <a className="admin-side-link" href="/admin/analytics"><span>▥</span> Platform analytics</a>
       <a className="admin-side-link" href="/admin/opportunities"><span>✧</span> Scholarships & opportunities</a>
       <a className="admin-side-link" href="/admin/articles"><span>▤</span> Articles</a>
       <a className="admin-side-link" href="/admin/resources"><span>⌘</span> Learning resources</a>
@@ -75,6 +78,7 @@ export default function AdminPage() {
       <section className="admin-stats"><article><span>CONTENT LIBRARY</span><b>Ready to build</b><small>Scholarships, articles and resources</small></article><article><span>STUDENT COMMUNITY</span><b>Connected</b><small>Student accounts use Supabase</small></article><article><span>ADMIN SECURITY</span><b className="admin-live">Protected</b><small>Your role is verified by the database</small></article><article><span>PUBLIC WEBSITE</span><b>Online</b><small>Knowmint is live</small></article></section>
       <section className="admin-section-heading"><div><span className="admin-kicker">YOUR CONTROL PANEL</span><h2>Manage Knowmint</h2><p>Choose an area to work on. More management tools will be activated as each module is connected.</p></div></section>
       <section className="admin-module-grid">
+        <a className="admin-module" href="/admin/analytics"><span className="admin-module-icon">▥</span><span className="admin-module-tag">GROWTH & PERFORMANCE</span><h3>Platform analytics</h3><p>Track student registrations, popular categories, content performance and audience growth.</p><b>View analytics ↗</b></a>
         <a className="admin-module" href="/admin/opportunities"><span className="admin-module-icon">✧</span><span className="admin-module-tag">OPPORTUNITY DIRECTORY</span><h3>Scholarships & opportunities</h3><p>Create listings, update eligibility and deadlines, publish or archive opportunities.</p><b>Open manager ↗</b></a>
         <a className="admin-module" href="/admin/articles"><span className="admin-module-icon">▤</span><span className="admin-module-tag">KNOWMINT LIBRARY</span><h3>Articles & guides</h3><p>Prepare educational articles, edit existing guides and control publication.</p><b>Open editor ↗</b></a>
         <a className="admin-module" href="/admin/resources"><span className="admin-module-icon">⌘</span><span className="admin-module-tag">LEARNING DIRECTORY</span><h3>Learning resources</h3><p>Organise courses, useful websites, tools and digital skills pathways.</p><b>Manage resources ↗</b></a>
