@@ -45,6 +45,79 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
 
+    if (url.pathname === "/api/admin/newsletter-stats") {
+      if (request.method !== "GET") {
+        return json({ ok: false, message: "Method not allowed." }, 405)
+      }
+
+      const authorised = await verifyAdministrator(request)
+      if (!authorised) {
+        return json({ ok: false, message: "Administrator access is required." }, 403)
+      }
+      if (!env.BREVO_API_KEY) {
+        return json({ ok: false, message: "Newsletter service is not configured." }, 503)
+      }
+
+      try {
+        const limit = 500
+        const maxPages = 20
+        let offset = 0
+        let total = 0
+        let active = 0
+        let unsubscribed = 0
+        let addedLast30Days = 0
+        const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000
+        let complete = true
+
+        for (let page = 0; page < maxPages; page++) {
+          const brevoUrl = new URL(`https://api.brevo.com/v3/contacts/lists/${NEWSLETTER_LIST_ID}/contacts`)
+          brevoUrl.searchParams.set("limit", String(limit))
+          brevoUrl.searchParams.set("offset", String(offset))
+          brevoUrl.searchParams.set("sort", "desc")
+
+          const response = await fetch(brevoUrl, {
+            headers: { "api-key": env.BREVO_API_KEY, "Accept": "application/json" },
+          })
+
+          if (!response.ok) {
+            console.error("Brevo newsletter analytics request failed:", response.status, await response.text())
+            return json({ ok: false, message: "We could not load newsletter analytics." }, 502)
+          }
+
+          const result = await response.json() as {
+            count?: number
+            contacts?: Array<{
+              createdAt?: string
+              emailBlacklisted?: boolean
+              listUnsubscribed?: number[]
+            }>
+          }
+          total = result.count || 0
+          const contacts = result.contacts || []
+
+          for (const contact of contacts) {
+            const isUnsubscribed = Boolean(contact.emailBlacklisted) || (contact.listUnsubscribed || []).includes(NEWSLETTER_LIST_ID)
+            if (isUnsubscribed) unsubscribed++
+            else active++
+
+            if (contact.createdAt) {
+              const createdAt = new Date(contact.createdAt).getTime()
+              if (Number.isFinite(createdAt) && createdAt >= cutoff) addedLast30Days++
+            }
+          }
+
+          offset += contacts.length
+          if (offset >= total || contacts.length === 0) break
+          if (page === maxPages - 1) complete = false
+        }
+
+        return json({ ok: true, total, active, unsubscribed, addedLast30Days, complete })
+      } catch (error) {
+        console.error("Newsletter analytics request failed:", error)
+        return json({ ok: false, message: "Connection problem loading newsletter analytics." }, 502)
+      }
+    }
+
     if (url.pathname === "/api/admin/newsletter") {
       if (request.method !== "GET") {
         return json({ ok: false, message: "Method not allowed." }, 405)
