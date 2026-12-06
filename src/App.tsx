@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import StudentSuccessHub from './StudentSuccessHub'
 import AccountPage from './AccountPage'
 import AdminPage from './AdminPage'
+import StudentNotificationsPage from './StudentNotificationsPage'
 import { supabase } from './lib/supabase'
 import { useAuth } from './lib/AuthContext'
 
@@ -671,6 +672,7 @@ export default function App() {
   }
 
   if (currentPath.startsWith('/admin')) return <AdminPage />
+  if (currentPath === '/notifications') return <StudentNotificationsPage />
 
   return (
     <div className="site-shell">
@@ -685,6 +687,7 @@ export default function App() {
           <a href="/#explore" onClick={() => setMenuOpen(false)}>Explore</a>
           <a href="/#opportunities" onClick={() => setMenuOpen(false)}>Opportunities</a>
           <a href="/student-hub" onClick={() => setMenuOpen(false)}>Student hub</a>
+          {user && <a href="/notifications" onClick={() => setMenuOpen(false)}>Notifications</a>}
           <a href="/#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
           <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
         </nav>
