@@ -632,8 +632,8 @@ export default function App() {
       let element = document.head.querySelector<HTMLMetaElement>(selector)
       if (!element) {
         element = document.createElement('meta')
-        const [key, name] = selector.match(/name="([^"]+)"|property="([^"]+)"/)?.slice(1) || []
-        if (key) element.setAttribute(name ? 'property' : 'name', key)
+        const key = selector.match(/(?:name|property)="([^"]+)"/)?.[1]
+        if (key) element.setAttribute(selector.includes('property=') ? 'property' : 'name', key)
         document.head.appendChild(element)
       }
       element.setAttribute(attribute, value)
