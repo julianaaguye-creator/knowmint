@@ -479,3 +479,7 @@
 
 /* Prominent account action in the mobile header */
 @media(max-width:760px){.header{flex-wrap:nowrap;gap:10px}.brand-lockup-link{order:1;flex:1;min-width:0;width:auto}.menu-toggle{order:3;flex:0 0 auto}.header-cta{display:inline-flex;order:2;align-items:center;justify-content:center;white-space:nowrap;padding:10px 12px;border:1px solid #36D6A0;background:#EAF3F1;color:#142B45;font-size:10px;font-weight:800;flex:0 0 auto}.header-cta span{margin-left:4px}.mobile-account-link{display:none}}
+
+
+/* Mobile header alignment: logo left, account action and menu right */
+@media(max-width:760px){.header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center;column-gap:9px;row-gap:8px;height:auto;min-height:76px;padding:10px 16px}.header>.brand-lockup-link{grid-column:1;grid-row:1;justify-self:start;width:100%;min-width:0;max-width:160px;display:block}.header>.brand-lockup-link .brand-lockup{width:100%;max-width:100%;height:auto;max-height:48px}.header>.header-cta{grid-column:2;grid-row:1;justify-self:end;display:inline-flex;margin:0}.header>.menu-toggle{grid-column:3;grid-row:1;justify-self:end;margin:0}.header>.nav{grid-column:1/-1;grid-row:2}.header>.global-search{grid-column:1/-1;grid-row:2;width:100%;margin:0 0 2px}.header:has(.nav-open)>.nav{grid-row:3}.header:has(.nav-open)>.global-search{grid-row:2}}
