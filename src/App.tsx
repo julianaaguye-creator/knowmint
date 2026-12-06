@@ -592,6 +592,71 @@ export default function App() {
   const selectedOpportunity = directoryOpportunities.find(item => item.id === selectedOpportunityId)
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null)
   const selectedArticle = articles.find(item => item.id === selectedArticleId)
+
+  useEffect(() => {
+    const siteName = 'Knowmint'
+    const baseUrl = 'https://app.knowmint.workers.dev'
+    const pageUrl = `${baseUrl}${currentPath === '/' ? '/' : currentPath}`
+    let title = 'Knowmint — Learn. Discover. Grow.'
+    let description = 'Discover scholarships, learning resources, digital skills and practical guides to help you learn, discover and grow.'
+    let shouldIndex = currentPath === '/' || Boolean(currentCategory) || ['/about', '/contact', '/privacy', '/disclaimer'].includes(currentPath)
+
+    if (currentCategory) {
+      title = `${currentCategory.title} | Knowmint`
+      description = `${currentCategory.detail} Explore practical ${currentCategory.title.toLowerCase()} guides, trusted resources and useful opportunities on Knowmint.`
+    } else if (currentPath === '/about') {
+      title = 'About Knowmint | Our Mission and What We Do'
+      description = 'Learn about Knowmint and our mission to make scholarships, knowledge, learning resources and practical opportunities easier to discover.'
+    } else if (currentPath === '/contact') {
+      title = 'Contact Knowmint | Questions and Suggestions'
+      description = 'Contact the Knowmint team with questions, corrections, resource suggestions or partnership enquiries.'
+    } else if (currentPath === '/privacy') {
+      title = 'Privacy Policy | Knowmint'
+      description = 'Read how Knowmint handles account information, student workspace data, newsletter subscriptions and website activity.'
+    } else if (currentPath === '/disclaimer') {
+      title = 'Disclaimer | Knowmint'
+      description = 'Important information about Knowmint educational content, scholarship listings, external links and opportunity details.'
+    } else if (currentPath !== '/') {
+      shouldIndex = false
+      title = 'Page not found | Knowmint'
+      description = 'The page you requested could not be found on Knowmint.'
+    }
+
+    if (selectedArticle) {
+      title = `${selectedArticle.title} | Knowmint`
+      description = selectedArticle.excerpt
+    }
+
+    document.title = title
+    const setMeta = (selector: string, attribute: string, value: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector)
+      if (!element) {
+        element = document.createElement('meta')
+        const [key, name] = selector.match(/name="([^"]+)"|property="([^"]+)"/)?.slice(1) || []
+        if (key) element.setAttribute(name ? 'property' : 'name', key)
+        document.head.appendChild(element)
+      }
+      element.setAttribute(attribute, value)
+    }
+    setMeta('meta[name="description"]', 'content', description)
+    setMeta('meta[property="og:title"]', 'content', title)
+    setMeta('meta[property="og:description"]', 'content', description)
+    setMeta('meta[property="og:type"]', 'content', 'website')
+    setMeta('meta[property="og:url"]', 'content', pageUrl)
+    setMeta('meta[property="og:site_name"]', 'content', siteName)
+    setMeta('meta[name="twitter:card"]', 'content', 'summary')
+    setMeta('meta[name="twitter:title"]', 'content', title)
+    setMeta('meta[name="twitter:description"]', 'content', description)
+    setMeta('meta[name="robots"]', 'content', shouldIndex && !selectedArticle ? 'index, follow' : 'noindex, nofollow')
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = pageUrl
+  }, [currentPath, currentCategory, selectedArticleId, selectedArticle])
   useEffect(() => {
     if (!user?.id || !selectedArticle) return
     void supabase.from('student_activity_events').insert({
