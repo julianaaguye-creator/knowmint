@@ -599,11 +599,13 @@ export default function App() {
     currentPath === '/about' ? 'about' : 'other'
   )
   useEffect(() => {
+    const isPublicPage = currentPath === '/' || Boolean(currentCategory) || currentPath === '/student-hub' || currentPath === '/about'
+    if (!isPublicPage) return
     void supabase.from('analytics_events').insert({
       event_type: 'page_view',
       category_slug: analyticsCategory,
     })
-  }, [analyticsCategory])
+  }, [analyticsCategory, currentCategory, currentPath])
   const categoryArticles = currentCategory ? articles.filter(item => {
     const label = item.category.toLowerCase()
     if (currentCategory.slug === 'scholarships') return label.includes('scholarship')
