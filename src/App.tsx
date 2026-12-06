@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import StudentSuccessHub from './StudentSuccessHub'
 import AccountPage from './AccountPage'
 import AdminPage from './AdminPage'
+import { supabase } from './lib/supabase'
 import { useAuth } from './lib/AuthContext'
 
 const categories = [
@@ -13,7 +14,7 @@ const categories = [
   { slug: 'student-finance', icon: '₦', title: 'Student finance', detail: 'Make better money decisions.', tone: 'pink' },
 ]
 
-const opportunities = [
+const starterOpportunities = [
   { id: 'totalenergies-undergraduate', type: 'Scholarship', title: 'NNPC Limited / TotalEnergies National Merit Scholarship', provider: 'NNPC Limited / TotalEnergies Upstream Nigeria', summary: 'Annual scholarship grant for eligible first-year and second-year full-time Nigerian undergraduates, in any course of study.', level: 'Undergraduate · 100L–200L', deadline: '7 December 2026', deadlineSort: '2026-12-07', status: 'Closing soon', url: 'https://csr-ngscholarship.totalenergies.com/scholarships/nmss', note: 'Eligibility: Nigerian, full-time student at an NUC-accredited university; UTME score of at least 200. 200L applicants need a CGPA of at least 2.5/5.0. 300L+ and current recipients of similar oil-and-gas awards are not eligible. Applications are free. The official portal confirms an annual grant but does not state the ₦250,000 amount.' },
   { id: 'femi-bewaji', type: 'Scholarship', title: 'Femi Bewaji Foundation Undergraduate Scholarship', provider: 'Femi Bewaji Foundation', summary: 'Tuition and compulsory-fee support for eligible Nigerian undergraduates at public universities, with an internship opportunity.', level: 'Undergraduate · Not for fresh students', deadline: '8 January 2027', deadlineSort: '2027-01-08', status: 'Open', url: 'https://www.femibewajifoundation.org/programs/undergraduate', note: 'Applicants must be aged 15–24, have completed at least one academic session, meet the CGPA threshold and demonstrate financial need.' },
   { id: 'totalenergies-international', type: 'Scholarship', title: 'NNPC Limited / TotalEnergies International Scholarship', provider: 'NNPC Limited / TotalEnergies', summary: 'Full-board scholarship opportunity for young Nigerian graduates pursuing a master’s degree in France.', level: 'Postgraduate · Master’s', deadline: '31 January 2027', deadlineSort: '2027-01-31', status: 'Open', url: 'https://csr-ngscholarship.totalenergies.com/scholarships/', note: 'Check the official portal for the full programme requirements and application instructions.' },
@@ -528,7 +529,33 @@ export default function App() {
   const [opportunitySearch, setOpportunitySearch] = useState('')
   const [opportunityType, setOpportunityType] = useState('All')
   const [selectedOpportunityId, setSelectedOpportunityId] = useState<string | null>(null)
-  const selectedOpportunity = opportunities.find(item => item.id === selectedOpportunityId)
+  const [managedOpportunities, setManagedOpportunities] = useState<any[]>([])
+  useEffect(() => {
+    let active = true
+    async function loadPublishedOpportunities() {
+      const { data } = await supabase.from('opportunities').select('*').eq('status', 'published').order('deadline', { ascending: true })
+      if (!active || !data) return
+      const mapped = data.map((item: any) => {
+        const deadlineDate = item.deadline ? new Date(item.deadline + 'T00:00:00') : null
+        const daysRemaining = deadlineDate ? Math.ceil((deadlineDate.getTime() - Date.now()) / 86400000) : 999
+        return {
+          id: item.id, type: item.type, title: item.title, provider: item.provider,
+          summary: item.summary, level: item.study_level,
+          deadline: deadlineDate ? deadlineDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Check official website',
+          deadlineSort: item.deadline || '',
+          status: daysRemaining >= 0 && daysRemaining <= 14 ? 'Closing soon' : 'Open',
+          url: item.application_url, note: item.eligibility || item.details || '',
+          details: item.details || '', eligibility: item.eligibility || '',
+          benefits: item.benefits || '', howToApply: item.how_to_apply || '',
+        }
+      })
+      setManagedOpportunities(mapped)
+    }
+    void loadPublishedOpportunities()
+    return () => { active = false }
+  }, [])
+  const directoryOpportunities = [...starterOpportunities, ...managedOpportunities]
+  const selectedOpportunity = directoryOpportunities.find(item => item.id === selectedOpportunityId)
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null)
   const selectedArticle = articles.find(item => item.id === selectedArticleId)
   const categorySlug = currentPath.startsWith('/category/') ? currentPath.slice('/category/'.length) : ''
@@ -543,7 +570,7 @@ export default function App() {
   }) : []
   const searchTerm = globalSearch.trim().toLowerCase()
   const searchResults = searchTerm.length < 2 ? [] : [
-    ...opportunities.filter(item => (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary + ' ' + item.note).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.provider + ' · ' + item.level, kind: 'Opportunity' as const })),
+    ...directoryOpportunities.filter(item => (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary + ' ' + item.note).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.provider + ' · ' + item.level, kind: 'Opportunity' as const })),
     ...articles.filter(item => (item.title + ' ' + item.excerpt + ' ' + item.category + ' ' + item.sections.map(section => section.heading + ' ' + section.body).join(' ')).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.category + ' · ' + item.readTime, kind: 'Article' as const }))
   ].slice(0, 8)
 
@@ -600,7 +627,7 @@ export default function App() {
       </header>
 
       {globalSearch.trim().length >= 2 && <div className="global-search-panel"><div className="global-search-panel-head"><b>SEARCH RESULTS</b><button onClick={() => setGlobalSearch('')}>Clear ✕</button></div>{searchResults.length ? searchResults.map(result => <button className="global-search-result" key={result.kind + result.id} onClick={() => { if (result.kind === 'Article') { setSelectedArticleId(result.id); setSelectedOpportunityId(null); window.setTimeout(() => document.getElementById('knowledge')?.scrollIntoView({behavior:'smooth'}), 0) } else { setSelectedOpportunityId(result.id); setSelectedArticleId(null); window.setTimeout(() => document.getElementById('opportunities')?.scrollIntoView({behavior:'smooth'}), 0) } setGlobalSearch('') }}><span>{result.kind}</span><b>{result.title}</b><small>{result.detail}</small></button>) : <p className="global-search-empty">No results found. Try a different keyword.</p>}</div>}
-      <main>{currentPath === '/admin' ? <AdminPage /> : currentPath === '/account' ? <AccountPage /> : currentPath === '/student-hub' ? <StudentSuccessHub opportunities={opportunities} /> : currentPath === '/' ? <>
+      <main>{currentPath === '/admin' ? <AdminPage /> : currentPath === '/account' ? <AccountPage /> : currentPath === '/student-hub' ? <StudentSuccessHub opportunities={directoryOpportunities} /> : currentPath === '/' ? <>
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
@@ -676,11 +703,11 @@ export default function App() {
               <div className="detail-facts"><div><b>STUDY LEVEL</b>{selectedOpportunity.level}</div><div><b>APPLICATION DEADLINE</b>{selectedOpportunity.deadline}</div><div><b>APPLICATION FEE</b>{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'Free' : 'Check official instructions'}</div></div>
               <div className="detail-content-grid">
                 <div className="detail-main">
-                  <section><h4>About this opportunity</h4><p>{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'The NNPC Limited / TotalEnergies National Merit Scholarship supports eligible Nigerian undergraduates studying full-time at recognised Nigerian universities. It is intended for qualified students in their first or second year.' : selectedOpportunity.summary}</p></section>
+                  <section><h4>About this opportunity</h4><p>{selectedOpportunity.details || selectedOpportunity.summary}</p></section>
                   <section><h4>Who can apply?</h4>{selectedOpportunity.id === 'totalenergies-undergraduate' ? <ul><li>Must be a Nigerian citizen.</li><li>Must be a full-time undergraduate at an NUC-accredited university.</li><li>Must be in 100 level or 200 level and meet the academic requirements.</li><li>Applicants in 300 level and above are not eligible.</li><li>Current recipients of a similar oil-and-gas industry scholarship are not eligible.</li></ul> : <p>{selectedOpportunity.note}</p>}</section>
                   {selectedOpportunity.id === 'totalenergies-undergraduate' && <section><h4>Academic requirements</h4><ul><li>100-level applicants: UTME score of at least 200.</li><li>200-level applicants: minimum CGPA of 2.5 on a 5.0 scale.</li></ul></section>}
-                  <section><h4>Benefits and funding</h4><p>{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'The official portal describes the award as an annual grant. The ₦250,000 amount circulating in some announcements is not confirmed on the official portal, so we are not presenting it as verified.' : 'Please consult the provider’s official programme information for the confirmed award value and coverage.'}</p></section>
-                  <section><h4>How to apply</h4><ol><li>Read the eligibility conditions carefully.</li><li>Prepare the information and documents requested by the provider.</li><li>Open the official application portal using the button below.</li><li>Complete the application and submit it according to the provider’s instructions.</li></ol></section>
+                  <section><h4>Benefits and funding</h4><p>{selectedOpportunity.benefits || (selectedOpportunity.id === 'totalenergies-undergraduate' ? 'The official portal describes the award as an annual grant. The ₦250,000 amount circulating in some announcements is not confirmed on the official portal, so we are not presenting it as verified.' : 'Please consult the provider’s official programme information for the confirmed award value and coverage.')}</p></section>
+                  <section><h4>How to apply</h4>{selectedOpportunity.howToApply ? <p>{selectedOpportunity.howToApply}</p> : <ol><li>Read the eligibility conditions carefully.</li><li>Prepare the information and documents requested by the provider.</li><li>Open the official application portal using the button below.</li><li>Complete the application and submit it according to the provider’s instructions.</li></ol>}</section>
                 </div>
                 <aside className="detail-sidebar"><h4>Important information</h4><p><b>Deadline</b><br />{selectedOpportunity.deadline}</p><p><b>Provider</b><br />{selectedOpportunity.provider}</p><p><b>Official source</b><br />{selectedOpportunity.id === 'totalenergies-undergraduate' ? 'NNPC Limited / TotalEnergies scholarship portal' : 'Provider website'}</p><p className="detail-disclaimer">Knowmint summarises opportunity information to help students. Always confirm current requirements and submission instructions on the official website.</p><a className="detail-apply" href={selectedOpportunity.url} target="_blank" rel="noreferrer">Go to official application <Arrow /></a></aside>
               </div>
@@ -692,14 +719,14 @@ export default function App() {
                 </div>
               </div>
               <div className="directory-results">
-                {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).map(item => <article className="directory-card" key={item.id}>
+                {directoryOpportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).map(item => <article className="directory-card" key={item.id}>
                   <div className="directory-card-top"><span className="directory-type">{item.type}</span><span className={item.status === 'Closing soon' ? 'directory-status closing' : 'directory-status'}>{item.status}</span></div>
                   <h3>{item.title}</h3><p className="directory-provider">{item.provider}</p><p className="directory-summary">{item.summary}</p>
                   <div className="directory-meta"><span><b>LEVEL</b>{item.level}</span><span><b>DEADLINE</b>{item.deadline}</span></div>
                   <p className="directory-note">{item.note}</p>
                   <button className="directory-apply" onClick={() => { setSelectedOpportunityId(item.id); window.scrollTo({ top: document.getElementById('opportunities')?.offsetTop ?? 0, behavior: 'smooth' }) }}>Read full details <Arrow /></button>
                 </article>)}
-                {opportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).length === 0 && <p className="directory-empty">No opportunities match that search. Try another keyword or filter.</p>}
+                {directoryOpportunities.filter(item => (opportunityType === 'All' || item.type === opportunityType) && (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary).toLowerCase().includes(opportunitySearch.toLowerCase())).length === 0 && <p className="directory-empty">No opportunities match that search. Try another keyword or filter.</p>}
               </div>
             </>}
             <p className="coming-note">Knowmint is growing its directory. More verified opportunities will be added.</p>
