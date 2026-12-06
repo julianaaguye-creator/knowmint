@@ -430,7 +430,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
               <a href="mailto:hello@knowmint.com?subject=Knowmint%20Community%20Suggestion">Send a suggestion ↗</a>
             </article>
           </div>
-          <div className="hub-community-note"><b>Transparency matters.</b> There are no fabricated testimonials or invented success stories on this page. Student submissions will be reviewed before appearing publicly. A public discussion forum and student accounts are future development work, not active features yet.</div>
+          <div className="hub-community-note"><b>Transparency matters.</b> There are no fabricated testimonials or invented success stories on this page. Student submissions will be reviewed before appearing publicly. A public discussion forum is future development work. Student accounts support personal profiles, application tracking and skill progress.</div>
         </div>}
       </div>
     </section>
