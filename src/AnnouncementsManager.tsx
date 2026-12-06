@@ -56,7 +56,7 @@ export default function AnnouncementsManager() {
       ? await supabase.from('announcements').update(payload).eq('id',editingId).select().single()
       : await supabase.from('announcements').insert(payload).select().single()
     if(result.error) setError(result.error.message)
-    else {setNotice(form.status==='published'?'Announcement published for all signed-in students.':editingId?'Announcement updated.':'Draft saved.');reset();await loadItems()}
+    else {reset();setNotice(form.status==='published'?'Announcement published for all signed-in students.':editingId?'Announcement updated.':'Draft saved.');await loadItems()}
     setSaving(false)
   }
 
