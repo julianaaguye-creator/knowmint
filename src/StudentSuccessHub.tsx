@@ -58,7 +58,8 @@ function readStored<T extends object>(key: string, fallback: T): T {
 function readArray<T>(key: string): T[] {
   try {
     const value = window.localStorage.getItem(key)
-    return value ? JSON.parse(value) as T[] : []
+    const parsed = value ? JSON.parse(value) : []
+    return Array.isArray(parsed) ? parsed as T[] : []
   } catch {
     return []
   }
@@ -81,7 +82,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
     if (profile.studyLevel === 'Postgraduate') return /postgraduate|master|phd|doctoral/i.test(item.level)
     if (!/undergraduate|100l|200l/i.test(item.level)) return false
     const yearNumber = Number.parseInt(profile.year, 10)
-    const yearRange = item.level.match(/(\\d{3})L\\D+(\\d{3})L/i)
+    const yearRange = item.level.match(/(\d{3})L\D+(\d{3})L/i)
     if (yearRange && yearNumber && (yearNumber < Number(yearRange[1]) || yearNumber > Number(yearRange[2]))) return false
     if (yearNumber === 100 && /not for fresh students/i.test(item.level)) return false
     return true
