@@ -593,6 +593,17 @@ export default function App() {
   const selectedArticle = articles.find(item => item.id === selectedArticleId)
   const categorySlug = currentPath.startsWith('/category/') ? currentPath.slice('/category/'.length) : ''
   const currentCategory = categories.find(item => item.slug === categorySlug)
+  const analyticsCategory = currentCategory?.slug || (
+    currentPath === '/' ? 'home' :
+    currentPath === '/student-hub' ? 'student-hub' :
+    currentPath === '/about' ? 'about' : 'other'
+  )
+  useEffect(() => {
+    void supabase.from('analytics_events').insert({
+      event_type: 'page_view',
+      category_slug: analyticsCategory,
+    })
+  }, [analyticsCategory])
   const categoryArticles = currentCategory ? articles.filter(item => {
     const label = item.category.toLowerCase()
     if (currentCategory.slug === 'scholarships') return label.includes('scholarship')
