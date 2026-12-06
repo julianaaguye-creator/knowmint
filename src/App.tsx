@@ -14,11 +14,6 @@ const categories = [
   { slug: 'student-finance', icon: '₦', title: 'Student finance', detail: 'Make better money decisions.', tone: 'pink' },
 ]
 
-const starterOpportunities = [
-  { id: 'totalenergies-undergraduate', type: 'Scholarship', title: 'NNPC Limited / TotalEnergies National Merit Scholarship', provider: 'NNPC Limited / TotalEnergies Upstream Nigeria', summary: 'Annual scholarship grant for eligible first-year and second-year full-time Nigerian undergraduates, in any course of study.', level: 'Undergraduate · 100L–200L', deadline: '7 December 2026', deadlineSort: '2026-12-07', status: 'Closing soon', url: 'https://csr-ngscholarship.totalenergies.com/scholarships/nmss', note: 'Eligibility: Nigerian, full-time student at an NUC-accredited university; UTME score of at least 200. 200L applicants need a CGPA of at least 2.5/5.0. 300L+ and current recipients of similar oil-and-gas awards are not eligible. Applications are free. The official portal confirms an annual grant but does not state the ₦250,000 amount.' },
-  { id: 'femi-bewaji', type: 'Scholarship', title: 'Femi Bewaji Foundation Undergraduate Scholarship', provider: 'Femi Bewaji Foundation', summary: 'Tuition and compulsory-fee support for eligible Nigerian undergraduates at public universities, with an internship opportunity.', level: 'Undergraduate · Not for fresh students', deadline: '8 January 2027', deadlineSort: '2027-01-08', status: 'Open', url: 'https://www.femibewajifoundation.org/programs/undergraduate', note: 'Applicants must be aged 15–24, have completed at least one academic session, meet the CGPA threshold and demonstrate financial need.' },
-  { id: 'totalenergies-international', type: 'Scholarship', title: 'NNPC Limited / TotalEnergies International Scholarship', provider: 'NNPC Limited / TotalEnergies', summary: 'Full-board scholarship opportunity for young Nigerian graduates pursuing a master’s degree in France.', level: 'Postgraduate · Master’s', deadline: '31 January 2027', deadlineSort: '2027-01-31', status: 'Open', url: 'https://csr-ngscholarship.totalenergies.com/scholarships/', note: 'Check the official portal for the full programme requirements and application instructions.' },
-]
 
 
 const articles = [
@@ -539,7 +534,7 @@ export default function App() {
         const deadlineDate = item.deadline ? new Date(item.deadline + 'T00:00:00') : null
         const daysRemaining = deadlineDate ? Math.ceil((deadlineDate.getTime() - Date.now()) / 86400000) : 999
         return {
-          id: item.id, type: item.type, title: item.title, provider: item.provider,
+          id: item.legacy_id || item.id, type: item.type, title: item.title, provider: item.provider,
           summary: item.summary, level: item.study_level,
           deadline: deadlineDate ? deadlineDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Check official website',
           deadlineSort: item.deadline || '',
@@ -554,7 +549,7 @@ export default function App() {
     void loadPublishedOpportunities()
     return () => { active = false }
   }, [])
-  const directoryOpportunities = [...starterOpportunities, ...managedOpportunities]
+  const directoryOpportunities = managedOpportunities
   const selectedOpportunity = directoryOpportunities.find(item => item.id === selectedOpportunityId)
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null)
   const selectedArticle = articles.find(item => item.id === selectedArticleId)
