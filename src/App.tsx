@@ -577,7 +577,7 @@ export default function App() {
     }
   }
 
-  if (currentPath === '/admin') return <AdminPage />
+  if (currentPath.startsWith('/admin')) return <AdminPage />
 
   return (
     <div className="site-shell">
