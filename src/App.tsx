@@ -16,7 +16,7 @@ const categories = [
 
 
 
-const articles = [
+const starterArticles = [
   { id: 'scholarship-ready', category: 'SCHOLARSHIP GUIDE', readTime: '11 MIN READ', title: 'How to get scholarships as a Nigerian undergraduate', excerpt: 'Find suitable awards, check eligibility and prepare a stronger application.', sections: [
     { heading: 'Know what you are eligible for', body: 'Start with your level, course, institution, grades, age and financial circumstances. Some awards are for 100-level students, others require you to have completed a session, and postgraduate scholarships have different rules. Do not assume that every award is open to every undergraduate.' },
     { heading: 'Where to find genuine opportunities', body: 'Check your university’s student affairs office, faculty notices, official government and foundation websites, and scholarship pages of companies and international organisations. Search the provider’s own website before trusting a forwarded message.' },
@@ -525,6 +525,33 @@ export default function App() {
   const [opportunityType, setOpportunityType] = useState('All')
   const [selectedOpportunityId, setSelectedOpportunityId] = useState<string | null>(null)
   const [managedOpportunities, setManagedOpportunities] = useState<any[]>([])
+  const [managedArticles, setManagedArticles] = useState<any[]>([])
+  useEffect(() => {
+    let active = true
+    async function loadPublishedArticles() {
+      const { data } = await supabase.from('articles').select('*').eq('status', 'published').order('published_at', { ascending: false })
+      if (!active || !data) return
+      const mapped = data.map((item: any) => {
+        const blocks = String(item.content || '').split(/\\n\\s*\\n/).map((part: string) => part.trim()).filter(Boolean)
+        const sections = blocks.map((part: string, index: number) => {
+          const lines = part.split('\\n')
+          const heading = lines[0].startsWith('## ') ? lines.shift()!.slice(3).trim() : (index === 0 ? 'Overview' : 'More details')
+          return { heading, body: lines.join(' ').trim() || part }
+        })
+        return {
+          id: item.id, category: String(item.category || 'Education').toUpperCase(),
+          readTime: String(item.read_time || '5 min read').toUpperCase(),
+          title: item.title, excerpt: item.excerpt, sections,
+          resources: Array.isArray(item.resources) ? item.resources : [],
+          featured: Boolean(item.featured), slug: item.slug,
+        }
+      })
+      setManagedArticles(mapped)
+    }
+    void loadPublishedArticles()
+    return () => { active = false }
+  }, [])
+  const articles = [...managedArticles, ...starterArticles]
   useEffect(() => {
     let active = true
     async function loadPublishedOpportunities() {
