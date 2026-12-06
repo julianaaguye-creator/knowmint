@@ -266,11 +266,19 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
       return
     }
     setTracked(current => [...current, { opportunityId: id, status: 'Interested', nextStep: 'Read the official eligibility requirements', updatedAt: new Date().toISOString() }])
+    if (user?.id) {
+      const opportunity = opportunities.find(item => item.id === id)
+      void supabase.from('student_activity_events').insert({ user_id: user.id, event_type: 'application_tracked', item_type: 'application', item_id: id, item_title: opportunity?.title || id })
+    }
     setActiveTab('tracker')
   }
 
   function updateApplication(id: string, key: 'status' | 'nextStep', value: string) {
     setTracked(current => current.map(item => item.opportunityId === id ? { ...item, [key]: value, updatedAt: new Date().toISOString() } : item))
+    if (user?.id && key === 'status') {
+      const opportunity = opportunities.find(item => item.id === id)
+      void supabase.from('student_activity_events').insert({ user_id: user.id, event_type: 'application_stage_updated', item_type: 'application', item_id: id, item_title: opportunity?.title || id })
+    }
   }
 
   function removeTracked(id: string) {
@@ -296,7 +304,12 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
   }
 
   function toggleChallenge(id: string) {
+    const isCompleted = completed.includes(id)
     setCompleted(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id])
+    if (!isCompleted && user?.id) {
+      const challenge = challenges.find(item => item.id === id)
+      void supabase.from('student_activity_events').insert({ user_id: user.id, event_type: 'challenge_completed', item_type: 'challenge', item_id: id, item_title: challenge?.title || id })
+    }
   }
 
   const selectedTracked = tracked.map(item => ({ ...item, opportunity: opportunities.find(opportunity => opportunity.id === item.opportunityId) })).filter(item => item.opportunity)
