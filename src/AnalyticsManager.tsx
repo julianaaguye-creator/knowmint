@@ -29,6 +29,7 @@ type NewsletterStats = {
   complete: boolean
 }
 
+const BUILT_IN_ARTICLE_COUNT = 44
 const number = (value?: number) => new Intl.NumberFormat('en-NG').format(value || 0)
 const prettyCategory = (value: string) => value.replace(/-/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase())
 
@@ -126,7 +127,7 @@ export default function AnalyticsManager() {
             <div className="analytics-content-total"><b>{number(contentTotal)}</b><span>Published items</span></div>
             <div className="analytics-content-list">
               <div><span>Scholarships & opportunities</span><b>{number(overview?.published_opportunities)}</b></div>
-              <div><span>Articles & guides</span><b>{number(overview?.published_articles)}</b></div>
+              <div><span>Articles & guides</span><b>{number((overview?.published_articles || 0) + BUILT_IN_ARTICLE_COUNT)}</b></div>
               <div><span>Learning resources</span><b>{number(overview?.published_resources)}</b></div>
             </div>
           </div>
