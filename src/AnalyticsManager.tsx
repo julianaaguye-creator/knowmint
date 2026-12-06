@@ -75,7 +75,7 @@ export default function AnalyticsManager() {
   const registrationMax = Math.max(1, ...(data?.registrations || []).map(day => day.count))
   const categoryMax = Math.max(1, ...(data?.category_visits || []).map(item => item.views))
   const contentTotal = overview
-    ? overview.published_opportunities + overview.published_articles + overview.published_resources
+    ? overview.published_opportunities + overview.published_articles + BUILT_IN_ARTICLE_COUNT + overview.published_resources
     : 0
 
   return <div className="admin-shell">
@@ -130,6 +130,7 @@ export default function AnalyticsManager() {
               <div><span>Articles & guides</span><b>{number((overview?.published_articles || 0) + BUILT_IN_ARTICLE_COUNT)}</b></div>
               <div><span>Learning resources</span><b>{number(overview?.published_resources)}</b></div>
             </div>
+            <p className="analytics-footnote">Includes 44 starter guides built into the public website plus database-managed articles.</p>
           </div>
         </section>
 
