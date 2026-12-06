@@ -55,7 +55,7 @@ export default {
           email,
           includeListIds: [3],
           templateId: 1,
-          redirectionUrl: "https://knowmint.davidsokoga.workers.dev/",
+          redirectionUrl: "https://app.knowmint.workers.dev/",
         }),
       })
 
