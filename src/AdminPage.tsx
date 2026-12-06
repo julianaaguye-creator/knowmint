@@ -6,6 +6,7 @@ import ArticlesManager from './ArticlesManager'
 import LearningResourcesManager from './LearningResourcesManager'
 import StudentsManager from './StudentsManager'
 import NewsletterManager from './NewsletterManager'
+import AdminSecurityManager from './AdminSecurityManager'
 
 export default function AdminPage() {
   const { user, loading, signOut } = useAuth()
@@ -46,6 +47,7 @@ export default function AdminPage() {
   if (adminPath === '/admin/resources') return <LearningResourcesManager />
   if (adminPath === '/admin/students') return <StudentsManager />
   if (adminPath === '/admin/newsletter') return <NewsletterManager />
+  if (adminPath === '/admin/settings') return <AdminSecurityManager />
   if (adminPath !== '/admin') {
     const sectionName = adminPath.split('/').pop()?.replace(/-/g, ' ') || 'this section'
     return <div className="admin-shell"><aside className="admin-sidebar"><a className="admin-brand" href="/"><span className="admin-brand-mark">K<span>✦</span></span><span>knowmint<small>COMMAND CENTRE</small></span></a><div className="admin-side-label">WORKSPACE</div><a className="admin-side-link" href="/admin">▦ &nbsp; Overview</a></aside><main className="admin-main"><header className="admin-topbar"><div><span className="admin-kicker">KNOWMINT / ADMINISTRATION</span><h2>{sectionName}</h2></div><a className="admin-primary" href="/admin">← Back to overview</a></header><section className="admin-gate"><div className="admin-gate-card"><div className="admin-crown">✦</div><span className="admin-kicker">MODULE IN DEVELOPMENT</span><h1>{sectionName}<br /><em>coming next.</em></h1><p>Your administrator access is active. This management module is being connected to the Knowmint database and will appear here when it is ready.</p><a className="admin-primary" href="/admin">Return to Command Centre ↗</a></div></section></main></div>
