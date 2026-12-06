@@ -591,6 +591,26 @@ export default function App() {
   const selectedOpportunity = directoryOpportunities.find(item => item.id === selectedOpportunityId)
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null)
   const selectedArticle = articles.find(item => item.id === selectedArticleId)
+  useEffect(() => {
+    if (!user?.id || !selectedArticle) return
+    void supabase.from('student_activity_events').insert({
+      user_id: user.id,
+      event_type: 'article_view',
+      item_type: 'article',
+      item_id: String(selectedArticle.id),
+      item_title: selectedArticle.title,
+    })
+  }, [user?.id, selectedArticleId])
+  useEffect(() => {
+    if (!user?.id || !selectedOpportunity) return
+    void supabase.from('student_activity_events').insert({
+      user_id: user.id,
+      event_type: 'opportunity_view',
+      item_type: 'opportunity',
+      item_id: String(selectedOpportunity.id),
+      item_title: selectedOpportunity.title,
+    })
+  }, [user?.id, selectedOpportunityId])
   const categorySlug = currentPath.startsWith('/category/') ? currentPath.slice('/category/'.length) : ''
   const currentCategory = categories.find(item => item.slug === categorySlug)
   const analyticsCategory = currentCategory?.slug || (
