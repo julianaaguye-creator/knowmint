@@ -351,3 +351,5 @@
 .security-audit-list small,.security-audit-list time{font-size:9px;color:#94a099}
 .security-audit-list time{text-align:right;white-space:nowrap}
 @media(max-width:760px){.security-summary{grid-template-columns:1fr}.security-grant-form{grid-template-columns:1fr}.security-admin-card{grid-template-columns:1fr}.security-admin-actions{justify-content:flex-start}.security-last-seen{padding-left:0}.security-audit-list article{flex-direction:column;gap:6px}.security-audit-list time{text-align:left}}
+
+.security-grant-note{align-self:center;color:#71817a;font-size:10px;line-height:1.5}
