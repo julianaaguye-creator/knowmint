@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import StudentSuccessHub from './StudentSuccessHub'
 import AccountPage from './AccountPage'
+import AdminPage from './AdminPage'
 import { useAuth } from './lib/AuthContext'
 
 const categories = [
@@ -597,7 +598,7 @@ export default function App() {
       </header>
 
       {globalSearch.trim().length >= 2 && <div className="global-search-panel"><div className="global-search-panel-head"><b>SEARCH RESULTS</b><button onClick={() => setGlobalSearch('')}>Clear ✕</button></div>{searchResults.length ? searchResults.map(result => <button className="global-search-result" key={result.kind + result.id} onClick={() => { if (result.kind === 'Article') { setSelectedArticleId(result.id); setSelectedOpportunityId(null); window.setTimeout(() => document.getElementById('knowledge')?.scrollIntoView({behavior:'smooth'}), 0) } else { setSelectedOpportunityId(result.id); setSelectedArticleId(null); window.setTimeout(() => document.getElementById('opportunities')?.scrollIntoView({behavior:'smooth'}), 0) } setGlobalSearch('') }}><span>{result.kind}</span><b>{result.title}</b><small>{result.detail}</small></button>) : <p className="global-search-empty">No results found. Try a different keyword.</p>}</div>}
-      <main>{currentPath === '/account' ? <AccountPage /> : currentPath === '/student-hub' ? <StudentSuccessHub opportunities={opportunities} /> : currentPath === '/' ? <>
+      <main>{currentPath === '/admin' ? <AdminPage /> : currentPath === '/account' ? <AccountPage /> : currentPath === '/student-hub' ? <StudentSuccessHub opportunities={opportunities} /> : currentPath === '/' ? <>
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
