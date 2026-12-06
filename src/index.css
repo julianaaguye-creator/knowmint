@@ -226,3 +226,32 @@
  .hub-tracker-controls{grid-template-columns:1fr}
  .hub-tracker-footer{flex-direction:column}
 }
+
+/* Student account and authentication */
+.account-page{max-width:1180px;margin:0 auto;padding:90px 32px 110px;display:grid;grid-template-columns:1fr minmax(340px,470px);gap:70px;align-items:center;min-height:650px}
+.account-intro h1,.account-card h1{font:800 clamp(48px,6vw,76px)/.98 'Plus Jakarta Sans';letter-spacing:-4px;color:var(--navy);margin:22px 0}
+.account-intro h1 em,.account-card h1 em{font-family:Georgia,serif;font-weight:400;color:#188c68}
+.account-intro>p{max-width:470px;color:#71818a;font-size:14px;line-height:1.9}
+.account-benefits{display:grid;gap:12px;margin-top:28px;color:#425c60;font-size:12px;font-weight:700}
+.account-benefits span{display:block}
+.account-card{background:#fff;border:1px solid #e5ece8;border-radius:18px;padding:34px;box-shadow:0 18px 60px rgba(22,43,55,.07)}
+.account-card h2{font:800 24px 'Plus Jakarta Sans';color:var(--navy);margin:25px 0 7px}
+.account-card-subtitle{font-size:12px;color:#78888d;line-height:1.7;margin:0 0 23px}
+.account-mode-switch{display:flex;gap:5px;padding:4px;background:#f1f5f2;border-radius:9px}
+.account-mode-switch button{flex:1;border:0;background:transparent;padding:11px;border-radius:7px;font:700 11px 'Plus Jakarta Sans';color:#7b898b;cursor:pointer}
+.account-mode-switch button.active{background:#fff;color:#168c68;box-shadow:0 2px 9px rgba(20,40,40,.07)}
+.account-card form{display:grid;gap:14px}
+.account-card label{display:grid;gap:7px;font-size:10px;font-weight:800;letter-spacing:.3px;color:#42545a}
+.account-card input,.account-card select{width:100%;box-sizing:border-box;border:1px solid #dfe8e3;border-radius:8px;padding:13px 12px;background:#fff;color:#213d45;font:500 12px 'Plus Jakarta Sans';outline:none}
+.account-card input:focus,.account-card select:focus{border-color:#198c69;box-shadow:0 0 0 3px rgba(25,140,105,.09)}
+.account-card .account-submit{width:100%;justify-content:center;margin-top:5px;border:0;cursor:pointer}
+.account-card .account-submit:disabled{opacity:.55;cursor:not-allowed}
+.account-card small{display:block;margin-top:20px;color:#879498;font-size:9px;line-height:1.7}
+.account-forgot,.account-secondary{border:0;background:none;color:#168c68;font-size:11px;font-weight:700;text-align:right;cursor:pointer;padding:2px}
+.account-secondary{display:block;margin:18px auto 0}
+.account-success,.account-error,.account-alert{padding:12px;border-radius:8px;font-size:11px;line-height:1.6}
+.account-success{background:#edf8f1;color:#26744d}
+.account-error,.account-alert{background:#fff1ee;color:#a04434}
+.account-signed-in>p{color:#71818a;font-size:13px;line-height:1.8;margin-bottom:25px}
+.account-signed-in .button{display:inline-flex;text-decoration:none}
+@media(max-width:760px){.account-page{padding:55px 20px 75px;grid-template-columns:1fr;gap:32px;min-height:auto}.account-intro h1,.account-card h1{font-size:49px;letter-spacing:-2.8px}.account-card{padding:23px}}
