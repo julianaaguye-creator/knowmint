@@ -402,7 +402,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
             </label>
             <button className={completed.includes(challenge.id) ? 'hub-complete-button done' : 'hub-complete-button'} onClick={() => toggleChallenge(challenge.id)}>{completed.includes(challenge.id) ? 'Completed ✓ — mark incomplete' : 'Mark challenge complete'}</button>
           </article>)}</div>
-          <p className="hub-local-note">Challenge progress and project notes are stored locally in this browser. They are not public portfolio entries yet.</p>
+          <p className="hub-local-note">When signed in, challenge progress and project notes sync to your Knowmint account. Without an account, they remain in this browser. They are not public portfolio entries.</p>
         </div>}
 
         {activeTab === 'community' && <div className="hub-content">
