@@ -470,3 +470,8 @@
 /* Knowmint approved brand system */
 .brand-lockup-link{line-height:0}.footer-brand{width:255px;max-width:100%;margin-bottom:14px}.footer-brand .brand-lockup{max-height:74px}.footer{font-family:'Inter',sans-serif}.nav,.header-cta,.announcement{font-family:'Inter',sans-serif}
 @media(max-width:760px){.header{height:76px;padding:0 20px;gap:12px}.brand-lockup-link{width:190px;min-width:160px}.brand-lockup{max-height:58px}.footer-brand{width:225px}}
+
+
+/* Keep account access visible in the mobile navigation */
+.mobile-account-link{display:none}
+@media(max-width:760px){.mobile-account-link{display:block;padding-top:12px;border-top:1px solid #e6eeea;color:#168c68;font-weight:800}}
