@@ -46,7 +46,7 @@ const challenges = [
   { id: 'portfolio-project', title: 'Publish one small portfolio project', category: 'PRACTICAL EXPERIENCE', time: '2–3 hours', task: 'Create a small project that demonstrates a skill: a design sample, short research brief, simple webpage, spreadsheet or presentation.', outcome: 'A finished project with a short explanation of the problem and what you learned.' },
 ]
 
-function readStored<T>(key: string, fallback: T): T {
+function readStored<T extends object>(key: string, fallback: T): T {
   try {
     const value = window.localStorage.getItem(key)
     return value ? { ...fallback, ...JSON.parse(value) } : fallback
@@ -79,8 +79,13 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
 
   const matchedOpportunities = useMemo(() => opportunities.filter(item => {
     if (profile.studyLevel === 'Postgraduate') return /postgraduate|master|phd|doctoral/i.test(item.level)
-    return /undergraduate|100l|200l/i.test(item.level)
-  }), [opportunities, profile.studyLevel])
+    if (!/undergraduate|100l|200l/i.test(item.level)) return false
+    const yearNumber = Number.parseInt(profile.year, 10)
+    const yearRange = item.level.match(/(\\d{3})L\\D+(\\d{3})L/i)
+    if (yearRange && yearNumber && (yearNumber < Number(yearRange[1]) || yearNumber > Number(yearRange[2]))) return false
+    if (yearNumber === 100 && /not for fresh students/i.test(item.level)) return false
+    return true
+  }), [opportunities, profile.studyLevel, profile.year])
 
   const trackedIds = new Set(tracked.map(item => item.opportunityId))
   const completedCount = completed.length
