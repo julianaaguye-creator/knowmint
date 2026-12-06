@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import StudentSuccessHub from './StudentSuccessHub'
+import AccountPage from './AccountPage'
+import { useAuth } from './lib/AuthContext'
 
 const categories = [
   { slug: 'scholarships', icon: '✦', title: 'Scholarships', detail: 'Find funding for your next step.', tone: 'mint' },
@@ -514,6 +516,7 @@ function Arrow() {
 }
 
 export default function App() {
+  const { user } = useAuth()
   const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
@@ -590,11 +593,11 @@ export default function App() {
           <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
         </nav>
         <label className="global-search"><span>⌕</span><input value={globalSearch} onChange={event => setGlobalSearch(event.target.value)} placeholder="Search Knowmint..." aria-label="Search all Knowmint content" /></label>
-        <a className="header-cta" href="/contact">Contact us <Arrow /></a>
+        <a className="header-cta" href="/account">{user ? "My account" : "Sign in"} <Arrow /></a>
       </header>
 
       {globalSearch.trim().length >= 2 && <div className="global-search-panel"><div className="global-search-panel-head"><b>SEARCH RESULTS</b><button onClick={() => setGlobalSearch('')}>Clear ✕</button></div>{searchResults.length ? searchResults.map(result => <button className="global-search-result" key={result.kind + result.id} onClick={() => { if (result.kind === 'Article') { setSelectedArticleId(result.id); setSelectedOpportunityId(null); window.setTimeout(() => document.getElementById('knowledge')?.scrollIntoView({behavior:'smooth'}), 0) } else { setSelectedOpportunityId(result.id); setSelectedArticleId(null); window.setTimeout(() => document.getElementById('opportunities')?.scrollIntoView({behavior:'smooth'}), 0) } setGlobalSearch('') }}><span>{result.kind}</span><b>{result.title}</b><small>{result.detail}</small></button>) : <p className="global-search-empty">No results found. Try a different keyword.</p>}</div>}
-      <main>{currentPath === '/student-hub' ? <StudentSuccessHub opportunities={opportunities} /> : currentPath === '/' ? <>
+      <main>{currentPath === '/account' ? <AccountPage /> : currentPath === '/student-hub' ? <StudentSuccessHub opportunities={opportunities} /> : currentPath === '/' ? <>
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
