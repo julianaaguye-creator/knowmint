@@ -23,7 +23,7 @@ export default function AdminSecurityManager() {
   const [admins, setAdmins] = useState<AdminAccount[]>([])
   const [activity, setActivity] = useState<AuditEntry[]>([])
   const [email, setEmail] = useState('')
-    const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
