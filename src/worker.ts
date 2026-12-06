@@ -5,7 +5,11 @@ interface Env {
   }
 }
 
-function json(data: { ok: boolean; message?: string }, status = 200): Response {
+const SUPABASE_URL = "https://otlkovfttgumgquxwsns.supabase.co"
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_CrcehPHr3kMOB7itq8zHow_rOXT8W3E"
+const NEWSLETTER_LIST_ID = 3
+
+function json(data: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -15,9 +19,98 @@ function json(data: { ok: boolean; message?: string }, status = 200): Response {
   })
 }
 
+async function verifyAdministrator(request: Request): Promise<boolean> {
+  const authorization = request.headers.get("Authorization")
+  if (!authorization?.startsWith("Bearer ")) return false
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/is_admin`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": authorization,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
+      body: "{}",
+    })
+    if (!response.ok) return false
+    return await response.json() === true
+  } catch {
+    return false
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
+
+    if (url.pathname === "/api/admin/newsletter") {
+      if (request.method !== "GET") {
+        return json({ ok: false, message: "Method not allowed." }, 405)
+      }
+
+      const authorised = await verifyAdministrator(request)
+      if (!authorised) {
+        return json({ ok: false, message: "Administrator access is required." }, 403)
+      }
+      if (!env.BREVO_API_KEY) {
+        return json({ ok: false, message: "Newsletter service is not configured." }, 503)
+      }
+
+      const requestedOffset = Number(url.searchParams.get("offset") || "0")
+      const offset = Number.isFinite(requestedOffset) ? Math.max(0, Math.floor(requestedOffset)) : 0
+      const limit = 100
+
+      try {
+        const brevoUrl = new URL(`https://api.brevo.com/v3/contacts/lists/${NEWSLETTER_LIST_ID}/contacts`)
+        brevoUrl.searchParams.set("limit", String(limit))
+        brevoUrl.searchParams.set("offset", String(offset))
+        brevoUrl.searchParams.set("sort", "desc")
+
+        const response = await fetch(brevoUrl, {
+          headers: {
+            "api-key": env.BREVO_API_KEY,
+            "Accept": "application/json",
+          },
+        })
+
+        if (!response.ok) {
+          console.error("Brevo newsletter list request failed:", response.status, await response.text())
+          return json({ ok: false, message: "We could not load newsletter subscribers. Please try again." }, 502)
+        }
+
+        const result = await response.json() as {
+          count?: number
+          contacts?: Array<{
+            id: number
+            email: string
+            createdAt?: string
+            modifiedAt?: string
+            emailBlacklisted?: boolean
+            listUnsubscribed?: number[]
+          }>
+        }
+
+        const contacts = (result.contacts || []).map(contact => ({
+          id: contact.id,
+          email: contact.email,
+          createdAt: contact.createdAt || null,
+          unsubscribed: Boolean(contact.emailBlacklisted) || (contact.listUnsubscribed || []).includes(NEWSLETTER_LIST_ID),
+        }))
+
+        return json({
+          ok: true,
+          contacts,
+          total: result.count || 0,
+          offset,
+          limit,
+        })
+      } catch (error) {
+        console.error("Newsletter admin request failed:", error)
+        return json({ ok: false, message: "Connection problem. Please try again." }, 502)
+      }
+    }
 
     if (url.pathname !== "/api/subscribe") {
       return env.ASSETS.fetch(request)
@@ -35,7 +128,7 @@ export default {
     }
 
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : ""
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       return json({ ok: false, message: "Please enter a valid email address." }, 400)
     }
 
@@ -53,7 +146,7 @@ export default {
         },
         body: JSON.stringify({
           email,
-          includeListIds: [3],
+          includeListIds: [NEWSLETTER_LIST_ID],
           templateId: 1,
           redirectionUrl: "https://app.knowmint.workers.dev/",
         }),
