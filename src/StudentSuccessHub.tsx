@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useAuth } from './lib/AuthContext'
+import { supabase } from './lib/supabase'
 
 type Opportunity = {
   id: string
@@ -27,6 +29,13 @@ type TrackedApplication = {
   status: string
   nextStep: string
   updatedAt: string
+}
+
+type ApplicationRow = {
+  opportunity_id: string | null
+  status: string
+  next_step: string
+  updated_at: string
 }
 
 const emptyProfile: StudentProfile = {
@@ -66,16 +75,164 @@ function readArray<T>(key: string): T[] {
 }
 
 export default function StudentSuccessHub({ opportunities }: { opportunities: Opportunity[] }) {
+  const { user } = useAuth()
   const [profile, setProfile] = useState<StudentProfile>(() => readStored('knowmint-hub-profile-v1', emptyProfile))
   const [profileSaved, setProfileSaved] = useState(false)
   const [tracked, setTracked] = useState<TrackedApplication[]>(() => readArray<TrackedApplication>('knowmint-hub-tracker-v1'))
   const [completed, setCompleted] = useState<string[]>(() => readArray<string>('knowmint-hub-challenges-v1'))
   const [activeTab, setActiveTab] = useState('matches')
   const [challengeNotes, setChallengeNotes] = useState<Record<string, string>>(() => readStored('knowmint-hub-challenge-notes-v1', {} as Record<string, string>))
+  const [cloudReady, setCloudReady] = useState(false)
+  const [cloudStatus, setCloudStatus] = useState('Your progress is saved in this browser on this device.')
 
   useEffect(() => { window.localStorage.setItem('knowmint-hub-tracker-v1', JSON.stringify(tracked)) }, [tracked])
   useEffect(() => { window.localStorage.setItem('knowmint-hub-challenges-v1', JSON.stringify(completed)) }, [completed])
   useEffect(() => { window.localStorage.setItem('knowmint-hub-challenge-notes-v1', JSON.stringify(challengeNotes)) }, [challengeNotes])
+
+  useEffect(() => {
+    if (!user) {
+      setCloudReady(false)
+      setCloudStatus('Sign in to sync your student progress across devices.')
+      return
+    }
+
+    let cancelled = false
+    async function loadStudentWorkspace() {
+      setCloudReady(false)
+      setCloudStatus('Connecting your student workspace…')
+      try {
+        const [profileResult, applicationsResult, challengesResult] = await Promise.all([
+          supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+          supabase.from('applications').select('opportunity_id,status,next_step,updated_at').eq('user_id', user.id),
+          supabase.from('challenge_progress').select('challenge_id,completed,notes').eq('user_id', user.id),
+        ])
+        if (profileResult.error) throw profileResult.error
+        if (applicationsResult.error) throw applicationsResult.error
+        if (challengesResult.error) throw challengesResult.error
+        if (cancelled) return
+
+        const savedLocalProfile = window.localStorage.getItem('knowmint-hub-profile-v1')
+        const localProfile = readStored('knowmint-hub-profile-v1', emptyProfile)
+        const remoteProfile = profileResult.data
+        if (remoteProfile) {
+          const remoteHasDetails = Boolean(remoteProfile.course_or_field || remoteProfile.institution || remoteProfile.full_name)
+          if (savedLocalProfile && !remoteHasDetails) {
+            await supabase.from('profiles').update({
+              study_level: localProfile.studyLevel,
+              study_year: localProfile.year,
+              course_or_field: localProfile.field,
+              institution: localProfile.institution,
+              interests: localProfile.interests,
+            }).eq('id', user.id)
+            setProfile(localProfile)
+          } else {
+            setProfile({
+              studyLevel: remoteProfile.study_level || 'Undergraduate',
+              year: remoteProfile.study_year || '100 level',
+              field: remoteProfile.course_or_field || '',
+              institution: remoteProfile.institution || '',
+              interests: remoteProfile.interests || emptyProfile.interests,
+            })
+          }
+        }
+
+        if (applicationsResult.data?.length) {
+          setTracked((applicationsResult.data as ApplicationRow[]).filter(row => row.opportunity_id).map(row => ({
+            opportunityId: row.opportunity_id as string,
+            status: row.status,
+            nextStep: row.next_step || '',
+            updatedAt: row.updated_at || new Date().toISOString(),
+          })))
+        } else {
+          const localApplications = readArray<TrackedApplication>('knowmint-hub-tracker-v1')
+          const imports = localApplications.map(item => {
+            const opportunity = opportunities.find(entry => entry.id === item.opportunityId)
+            return opportunity ? {
+              user_id: user.id,
+              opportunity_id: item.opportunityId,
+              opportunity_title: opportunity.title,
+              provider: opportunity.provider,
+              opportunity_url: opportunity.url,
+              opportunity_type: opportunity.type,
+              deadline: /^\d{4}-\d{2}-\d{2}$/.test(opportunity.deadlineSort) ? opportunity.deadlineSort : null,
+              status: item.status,
+              next_step: item.nextStep,
+              updated_at: item.updatedAt,
+            } : null
+          }).filter(Boolean)
+          if (imports.length) {
+            const { error } = await supabase.from('applications').upsert(imports, { onConflict: 'user_id,opportunity_id' })
+            if (error) throw error
+          }
+        }
+
+        if (challengesResult.data?.length) {
+          setCompleted(challengesResult.data.filter(row => row.completed).map(row => row.challenge_id))
+          setChallengeNotes(Object.fromEntries(challengesResult.data.map(row => [row.challenge_id, row.notes || ''])))
+        } else {
+          const localCompleted = readArray<string>('knowmint-hub-challenges-v1')
+          const localNotes = readStored('knowmint-hub-challenge-notes-v1', {} as Record<string, string>)
+          const challengeIds = new Set([...localCompleted, ...Object.keys(localNotes).filter(key => localNotes[key])])
+          const imports = [...challengeIds].map(challengeId => ({
+            user_id: user.id,
+            challenge_id: challengeId,
+            completed: localCompleted.includes(challengeId),
+            notes: localNotes[challengeId] || '',
+          }))
+          if (imports.length) {
+            const { error } = await supabase.from('challenge_progress').upsert(imports, { onConflict: 'user_id,challenge_id' })
+            if (error) throw error
+          }
+        }
+
+        if (!cancelled) {
+          setCloudReady(true)
+          setCloudStatus('Your student workspace is connected and syncing online.')
+        }
+      } catch (error) {
+        console.error('Student workspace sync failed:', error)
+        if (!cancelled) setCloudStatus('We could not connect your cloud workspace. Your existing browser data is still preserved.')
+      }
+    }
+
+    void loadStudentWorkspace()
+    return () => { cancelled = true }
+  }, [user?.id])
+
+  useEffect(() => {
+    if (!user || !cloudReady || !tracked.length) return
+    const records = tracked.map(item => {
+      const opportunity = opportunities.find(entry => entry.id === item.opportunityId)
+      return opportunity ? {
+        user_id: user.id,
+        opportunity_id: item.opportunityId,
+        opportunity_title: opportunity.title,
+        provider: opportunity.provider,
+        opportunity_url: opportunity.url,
+        opportunity_type: opportunity.type,
+        deadline: /^\d{4}-\d{2}-\d{2}$/.test(opportunity.deadlineSort) ? opportunity.deadlineSort : null,
+        status: item.status,
+        next_step: item.nextStep,
+        updated_at: item.updatedAt,
+      } : null
+    }).filter(Boolean)
+    if (records.length) void supabase.from('applications').upsert(records, { onConflict: 'user_id,opportunity_id' }).then(({ error }) => {
+      if (error) { console.error('Application sync failed:', error); setCloudStatus('Some application changes could not sync. Please refresh and try again.') }
+    })
+  }, [tracked, user?.id, cloudReady, opportunities])
+
+  useEffect(() => {
+    if (!user || !cloudReady) return
+    const records = challenges.map(challenge => ({
+      user_id: user.id,
+      challenge_id: challenge.id,
+      completed: completed.includes(challenge.id),
+      notes: challengeNotes[challenge.id] || '',
+    }))
+    void supabase.from('challenge_progress').upsert(records, { onConflict: 'user_id,challenge_id' }).then(({ error }) => {
+      if (error) { console.error('Challenge progress sync failed:', error); setCloudStatus('Some challenge changes could not sync. Please refresh and try again.') }
+    })
+  }, [completed, challengeNotes, user?.id, cloudReady])
 
   const matchedOpportunities = useMemo(() => opportunities.filter(item => {
     if (profile.studyLevel === 'Postgraduate') return /postgraduate|master|phd|doctoral/i.test(item.level)
@@ -110,6 +267,24 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
 
   function removeTracked(id: string) {
     setTracked(current => current.filter(item => item.opportunityId !== id))
+    if (user && cloudReady) void supabase.from('applications').delete().eq('user_id', user.id).eq('opportunity_id', id)
+  }
+
+  async function saveProfile() {
+    window.localStorage.setItem('knowmint-hub-profile-v1', JSON.stringify(profile))
+    if (user && cloudReady) {
+      const { error } = await supabase.from('profiles').update({
+        study_level: profile.studyLevel,
+        study_year: profile.year,
+        course_or_field: profile.field,
+        institution: profile.institution,
+        interests: profile.interests,
+        updated_at: new Date().toISOString(),
+      }).eq('id', user.id)
+      if (error) { setCloudStatus('Your profile could not sync. Please try saving again.'); setProfileSaved(false); return }
+      setCloudStatus('Your profile is saved to your Knowmint account.')
+    }
+    setProfileSaved(true)
   }
 
   function toggleChallenge(id: string) {
@@ -135,6 +310,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
       </div>
 
       <div className="hub-page-inner" id="hub-workspace">
+        <div className="hub-sync-banner"><span>{cloudStatus}</span>{!user && <a href="/account">Sign in or create a free account ↗</a>}</div>
         <div className="hub-tabs" role="tablist" aria-label="Student success hub sections">
           <button className={activeTab === 'matches' ? 'active' : ''} onClick={() => setActiveTab('matches')}>Opportunity match</button>
           <button className={activeTab === 'tracker' ? 'active' : ''} onClick={() => setActiveTab('tracker')}>Application tracker <span>{tracked.length}</span></button>
@@ -148,7 +324,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
             <p>Study level and year filter the current listings. Your course, institution and interests help you organise your goals, but are not yet used as eligibility filters. A match is a starting point, not a guarantee of eligibility or selection.</p>
           </div>
           <div className="hub-profile-layout">
-            <form className="hub-profile-form" onSubmit={event => { event.preventDefault(); window.localStorage.setItem('knowmint-hub-profile-v1', JSON.stringify(profile)); setProfileSaved(true) }}>
+            <form className="hub-profile-form" onSubmit={event => { event.preventDefault(); void saveProfile() }}>
               <label>Study level
                 <select value={profile.studyLevel} onChange={event => updateProfile('studyLevel', event.target.value)}>
                   <option>Undergraduate</option><option>Postgraduate</option>
@@ -169,7 +345,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
                 <input value={profile.interests} onChange={event => updateProfile('interests', event.target.value)} placeholder="Scholarships, internships, technology..." />
               </label>
               <button className="hub-save-button" type="submit">{profileSaved ? 'Profile saved ✓' : 'Save my profile'}</button>
-              <small>Your profile is saved when you select the save button, in this browser on this device. It is not sent to Knowmint or shared with opportunity providers.</small>
+              <small>Your profile is saved to your Knowmint account when signed in. Without an account, it stays in this browser on this device.</small>
             </form>
             <div className="hub-match-panel">
               <div className="hub-match-panel-top"><span>YOUR CURRENT DISCOVERY</span><b>{matchedOpportunities.length} POTENTIAL MATCHES</b></div>
@@ -193,7 +369,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
         {activeTab === 'tracker' && <div className="hub-content">
           <div className="hub-section-heading">
             <div><div className="eyebrow"><span /> KEEP MOVING FORWARD</div><h2>Your application<br /><em>tracker.</em></h2></div>
-            <p>Save an opportunity, record what stage you're at and write down the next action. Your tracker stays in this browser on this device.</p>
+            <p>Save an opportunity, record what stage you're at and write down the next action. Your tracker syncs to your Knowmint account when you are signed in.</p>
           </div>
           {selectedTracked.length ? <div className="hub-tracker-list">{selectedTracked.map(item => <article className="hub-tracker-card" key={item.opportunityId}>
             <div className="hub-tracker-title"><div><span>{item.opportunity?.type}</span><h3>{item.opportunity?.title}</h3><p>{item.opportunity?.provider}</p></div><button onClick={() => removeTracked(item.opportunityId)} aria-label="Remove from tracker">Remove</button></div>
