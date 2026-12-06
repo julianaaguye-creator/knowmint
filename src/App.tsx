@@ -577,6 +577,8 @@ export default function App() {
     }
   }
 
+  if (currentPath === '/admin') return <AdminPage />
+
   return (
     <div className="site-shell">
       <div className="announcement"><span className="announcement-dot" /> A clearer path to what’s next. <a href="#explore">Explore Knowmint <Arrow /></a></div>
