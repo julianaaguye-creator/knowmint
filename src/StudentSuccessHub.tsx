@@ -76,6 +76,7 @@ function readArray<T>(key: string): T[] {
 
 export default function StudentSuccessHub({ opportunities }: { opportunities: Opportunity[] }) {
   const { user } = useAuth()
+  const userId = user?.id ?? ''
   const [profile, setProfile] = useState<StudentProfile>(() => readStored('knowmint-hub-profile-v1', emptyProfile))
   const [profileSaved, setProfileSaved] = useState(false)
   const [tracked, setTracked] = useState<TrackedApplication[]>(() => readArray<TrackedApplication>('knowmint-hub-tracker-v1'))
@@ -102,9 +103,9 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
       setCloudStatus('Connecting your student workspace…')
       try {
         const [profileResult, applicationsResult, challengesResult] = await Promise.all([
-          supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
-          supabase.from('applications').select('opportunity_id,status,next_step,updated_at').eq('user_id', user.id),
-          supabase.from('challenge_progress').select('challenge_id,completed,notes').eq('user_id', user.id),
+          supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
+          supabase.from('applications').select('opportunity_id,status,next_step,updated_at').eq('user_id', userId),
+          supabase.from('challenge_progress').select('challenge_id,completed,notes').eq('user_id', userId),
         ])
         if (profileResult.error) throw profileResult.error
         if (applicationsResult.error) throw applicationsResult.error
@@ -123,7 +124,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
               course_or_field: localProfile.field,
               institution: localProfile.institution,
               interests: localProfile.interests,
-            }).eq('id', user.id)
+            }).eq('id', userId)
             setProfile(localProfile)
           } else {
             setProfile({
@@ -151,7 +152,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
           const imports = localApplications.map(item => {
             const opportunity = opportunities.find(entry => entry.id === item.opportunityId)
             return opportunity ? {
-              user_id: user.id,
+              user_id: userId,
               opportunity_id: item.opportunityId,
               opportunity_title: opportunity.title,
               provider: opportunity.provider,
@@ -162,7 +163,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
               next_step: item.nextStep,
               updated_at: item.updatedAt,
             } : null
-          }).filter(Boolean)
+          }).filter((row): row is NonNullable<typeof row> => row !== null)
           if (imports.length) {
             const { error } = await supabase.from('applications').upsert(imports, { onConflict: 'user_id,opportunity_id' })
             if (error) throw error
@@ -175,13 +176,13 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
           setCompleted([...new Set([...remoteCompleted, ...localCompleted])])
           const localNotes = readStored('knowmint-hub-challenge-notes-v1', {} as Record<string, string>)
           const remoteNotes = Object.fromEntries(challengesResult.data.map(row => [row.challenge_id, row.notes || '']))
-          setChallengeNotes({ ...localNotes, ...Object.fromEntries(Object.entries(remoteNotes).filter(([, value]) => Boolean(value))) })
+          setChallengeNotes({ ...localNotes, ...Object.fromEntries(Object.entries(remoteNotes).filter(([, value]) => Boolean(value))) as Record<string, string> })
         } else {
           const localCompleted = readArray<string>('knowmint-hub-challenges-v1')
           const localNotes = readStored('knowmint-hub-challenge-notes-v1', {} as Record<string, string>)
           const challengeIds = new Set([...localCompleted, ...Object.keys(localNotes).filter(key => localNotes[key])])
           const imports = [...challengeIds].map(challengeId => ({
-            user_id: user.id,
+            user_id: userId,
             challenge_id: challengeId,
             completed: localCompleted.includes(challengeId),
             notes: localNotes[challengeId] || '',
@@ -211,7 +212,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
     const records = tracked.map(item => {
       const opportunity = opportunities.find(entry => entry.id === item.opportunityId)
       return opportunity ? {
-        user_id: user.id,
+        user_id: userId,
         opportunity_id: item.opportunityId,
         opportunity_title: opportunity.title,
         provider: opportunity.provider,
@@ -231,7 +232,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
   useEffect(() => {
     if (!user || !cloudReady) return
     const records = challenges.map(challenge => ({
-      user_id: user.id,
+      user_id: userId,
       challenge_id: challenge.id,
       completed: completed.includes(challenge.id),
       notes: challengeNotes[challenge.id] || '',
@@ -274,7 +275,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
 
   function removeTracked(id: string) {
     setTracked(current => current.filter(item => item.opportunityId !== id))
-    if (user && cloudReady) void supabase.from('applications').delete().eq('user_id', user.id).eq('opportunity_id', id)
+    if (user && cloudReady) void supabase.from('applications').delete().eq('user_id', userId).eq('opportunity_id', id)
   }
 
   async function saveProfile() {
@@ -287,7 +288,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
         institution: profile.institution,
         interests: profile.interests,
         updated_at: new Date().toISOString(),
-      }).eq('id', user.id)
+      }).eq('id', userId)
       if (error) { setCloudStatus('Your profile could not sync. Please try saving again.'); setProfileSaved(false); return }
       setCloudStatus('Your profile is saved to your Knowmint account.')
     }
