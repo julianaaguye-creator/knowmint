@@ -773,6 +773,7 @@ export default function App() {
           {user && <a href="/notifications" onClick={() => setMenuOpen(false)}>Notifications</a>}
           <a href="/#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
           <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
+          <a className="mobile-account-link" href="/account" onClick={() => setMenuOpen(false)}>{user ? "My account" : "Sign in / Create account"}</a>
         </nav>
         <label className="global-search"><span>⌕</span><input value={globalSearch} onChange={event => setGlobalSearch(event.target.value)} placeholder="Search Knowmint..." aria-label="Search all Knowmint content" /></label>
         <a className="header-cta" href="/account">{user ? "My account" : "Sign in"} <Arrow /></a>
