@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from './Link'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import { useAuth } from './lib/AuthContext'
 
