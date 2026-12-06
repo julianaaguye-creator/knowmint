@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import StudentSuccessHub from './StudentSuccessHub'
 
 const categories = [
   { slug: 'scholarships', icon: '✦', title: 'Scholarships', detail: 'Find funding for your next step.', tone: 'mint' },
@@ -584,6 +585,7 @@ export default function App() {
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
           <a href="/#explore" onClick={() => setMenuOpen(false)}>Explore</a>
           <a href="/#opportunities" onClick={() => setMenuOpen(false)}>Opportunities</a>
+          <a href="/student-hub" onClick={() => setMenuOpen(false)}>Student hub</a>
           <a href="/#knowledge" onClick={() => setMenuOpen(false)}>Knowledge</a>
           <a href="/about" onClick={() => setMenuOpen(false)}>About</a>
         </nav>
@@ -592,7 +594,7 @@ export default function App() {
       </header>
 
       {globalSearch.trim().length >= 2 && <div className="global-search-panel"><div className="global-search-panel-head"><b>SEARCH RESULTS</b><button onClick={() => setGlobalSearch('')}>Clear ✕</button></div>{searchResults.length ? searchResults.map(result => <button className="global-search-result" key={result.kind + result.id} onClick={() => { if (result.kind === 'Article') { setSelectedArticleId(result.id); setSelectedOpportunityId(null); window.setTimeout(() => document.getElementById('knowledge')?.scrollIntoView({behavior:'smooth'}), 0) } else { setSelectedOpportunityId(result.id); setSelectedArticleId(null); window.setTimeout(() => document.getElementById('opportunities')?.scrollIntoView({behavior:'smooth'}), 0) } setGlobalSearch('') }}><span>{result.kind}</span><b>{result.title}</b><small>{result.detail}</small></button>) : <p className="global-search-empty">No results found. Try a different keyword.</p>}</div>}
-      <main>{currentPath === '/' ? <>
+      <main>{currentPath === '/student-hub' ? <StudentSuccessHub opportunities={opportunities} /> : currentPath === '/' ? <>
         <section className="hero">
           <div className="hero-copy">
             <div className="eyebrow"><span /> YOUR NEXT CHAPTER STARTS HERE</div>
@@ -632,6 +634,21 @@ export default function App() {
               <span className="category-number">0{index + 1}</span>
               <h3>{category.title}</h3><p>{category.detail}</p><span className="category-arrow">↗</span>
             </a>)}
+          </div>
+        </section>
+
+        <section className="hub-promo-section">
+          <div className="hub-promo-copy">
+            <div className="eyebrow"><span /> MORE THAN INFORMATION</div>
+            <h2>Turn what you discover<br /><em>into real progress.</em></h2>
+            <p>Find opportunities that fit your goals, track applications, complete practical skill challenges and learn from real student journeys.</p>
+            <a className="button button-dark" href="/student-hub">Explore the Student Success Hub <Arrow /></a>
+          </div>
+          <div className="hub-promo-points">
+            <div><b>01</b><span>Personalised opportunity matching</span></div>
+            <div><b>02</b><span>Application progress tracker</span></div>
+            <div><b>03</b><span>Practical weekly skill challenges</span></div>
+            <div><b>04</b><span>Student stories and community</span></div>
           </div>
         </section>
 
@@ -762,7 +779,7 @@ export default function App() {
       <footer className="footer">
         <a className="brand footer-brand" href="#"><span className="brand-mark"><span>K</span><i>✦</i></span><span className="brand-name">knowmint<span>.</span></span></a>
         <p>A little knowledge can take you a long way.</p>
-        <div className="footer-links"><a href="/#explore">Explore</a><a href="/#opportunities">Opportunities</a><a href="/#knowledge">Knowledge</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></div>
+        <div className="footer-links"><a href="/#explore">Explore</a><a href="/#opportunities">Opportunities</a><a href="/student-hub">Student hub</a><a href="/#knowledge">Knowledge</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Knowmint. All rights reserved.</span><span>MADE FOR THE CURIOUS <b>✳</b></span></div>
       </footer>
     </div>
