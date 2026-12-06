@@ -332,13 +332,21 @@ export default function App() {
         <p className="standalone-lede">{currentCategory.detail} Explore practical guides and carefully selected resources to help you take your next step.</p>
         <div className="category-page-nav"><a href="/#explore">← All categories</a></div>
         <div className="category-library">
-          <h2>Guides and articles</h2>
-          {categoryArticles.length ? <div className="article-grid">{categoryArticles.map((article,index) => <article className="article-card" key={article.id}>
-            <div className={'article-art article-art-'+((index%6)+1)}><span>✦</span><b>{article.category}</b><i>KNOWMINT NOTES</i></div>
-            <div className="article-card-meta"><span>{article.category}</span><span>{article.readTime}</span></div>
-            <h3>{article.title}</h3><p>{article.excerpt}</p>
-            <button className="article-read" onClick={() => {setSelectedArticleId(article.id); window.scrollTo({top:0,behavior:'smooth'})}}>Read article <Arrow /></button>
-          </article>)}</div> : <div className="category-empty"><h3>New guides are on the way.</h3><p>We're preparing practical, well-researched resources for this category. Check back soon.</p></div>}</>}
+          {selectedArticle ? <article className="article-reader">
+            <button className="detail-back" onClick={() => setSelectedArticleId(null)}>← Back to category</button>
+            <div className="article-reader-meta"><span>{selectedArticle.category}</span><span>{selectedArticle.readTime}</span></div>
+            <h3>{selectedArticle.title}</h3><p className="article-reader-intro">{selectedArticle.excerpt}</p>
+            <div className="article-reader-body">{selectedArticle.sections.map(part => <section key={part.heading}><h4>{part.heading}</h4><p>{part.body}</p></section>)}</div>
+            {selectedArticle.resources.length > 0 && <div className="article-resources"><h4>Explore these resources</h4><ul>{selectedArticle.resources.map(resource => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer">{resource.label} ↗</a></li>)}</ul></div>}
+          </article> : <>
+            <h2>Guides and articles</h2>
+            {categoryArticles.length ? <div className="article-grid">{categoryArticles.map((article,index) => <article className="article-card" key={article.id}>
+              <div className={'article-art article-art-'+((index%6)+1)}><span>✦</span><b>{article.category}</b><i>KNOWMINT NOTES</i></div>
+              <div className="article-card-meta"><span>{article.category}</span><span>{article.readTime}</span></div>
+              <h3>{article.title}</h3><p>{article.excerpt}</p>
+              <button className="article-read" onClick={() => {setSelectedArticleId(article.id); window.scrollTo({top:0,behavior:'smooth'})}}>Read article <Arrow /></button>
+            </article>)}</div> : <div className="category-empty"><h3>New guides are on the way.</h3><p>We're preparing practical, well-researched resources for this category. Check back soon.</p></div>}
+          </>}
         </div>
         <div className="category-library">
           <h2>Useful places to learn</h2>
