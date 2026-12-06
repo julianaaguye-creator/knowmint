@@ -255,3 +255,7 @@
 .account-signed-in>p{color:#71818a;font-size:13px;line-height:1.8;margin-bottom:25px}
 .account-signed-in .button{display:inline-flex;text-decoration:none}
 @media(max-width:760px){.account-page{padding:55px 20px 75px;grid-template-columns:1fr;gap:32px;min-height:auto}.account-intro h1,.account-card h1{font-size:49px;letter-spacing:-2.8px}.account-card{padding:23px}}
+
+.hub-sync-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 17px;margin:0 0 16px;border:1px solid #e1ebe5;border-radius:9px;background:#f8fbf9;color:#63777a;font-size:10px;line-height:1.6}
+.hub-sync-banner a{color:#168c68;font-weight:800;white-space:nowrap}
+@media(max-width:760px){.hub-sync-banner{align-items:flex-start;flex-direction:column;gap:7px}.hub-sync-banner a{white-space:normal}}
