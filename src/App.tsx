@@ -593,7 +593,7 @@ export default function App() {
   const searchTerm = globalSearch.trim().toLowerCase()
   const searchResults = searchTerm.length < 2 ? [] : [
     ...directoryOpportunities.filter(item => (item.title + ' ' + item.provider + ' ' + item.level + ' ' + item.summary + ' ' + item.note).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.provider + ' · ' + item.level, kind: 'Opportunity' as const })),
-    ...articles.filter(item => (item.title + ' ' + item.excerpt + ' ' + item.category + ' ' + item.sections.map(section => section.heading + ' ' + section.body).join(' ')).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.category + ' · ' + item.readTime, kind: 'Article' as const }))
+    ...articles.filter(item => (item.title + ' ' + item.excerpt + ' ' + item.category + ' ' + item.sections.map((section: { heading: string; body: string }) => section.heading + ' ' + section.body).join(' ')).toLowerCase().includes(searchTerm)).map(item => ({ id: item.id, title: item.title, detail: item.category + ' · ' + item.readTime, kind: 'Article' as const }))
   ].slice(0, 8)
 
   async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
@@ -765,8 +765,8 @@ export default function App() {
             <button className="detail-back" onClick={() => setSelectedArticleId(null)}>← Back to all articles</button>
             <div className="article-reader-meta"><span>{selectedArticle.category}</span><span>{selectedArticle.readTime}</span></div>
             <h3>{selectedArticle.title}</h3><p className="article-reader-intro">{selectedArticle.excerpt}</p>
-            <div className="article-reader-body">{selectedArticle.sections.map((part,index) => <section key={part.heading}><h4>{part.heading}</h4><p>{part.body}</p></section>)}</div>
-            {selectedArticle.resources.length > 0 && <div className="article-resources"><h4>Explore these resources</h4><ul>{selectedArticle.resources.map(resource => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer">{resource.label} ↗</a></li>)}</ul></div>}
+            <div className="article-reader-body">{selectedArticle.sections.map((part: { heading: string; body: string }, index: number) => <section key={part.heading}><h4>{part.heading}</h4><p>{part.body}</p></section>)}</div>
+            {selectedArticle.resources.length > 0 && <div className="article-resources"><h4>Explore these resources</h4><ul>{selectedArticle.resources.map((resource: { label: string; url: string }) => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer">{resource.label} ↗</a></li>)}</ul></div>}
             <div className="article-reader-footer">KNOWMINT · LEARN. DISCOVER. GROW.</div>
           </article> : <div className="article-grid">
             {articles.map((article,index) => <article className="article-card" key={article.id}>
@@ -803,8 +803,8 @@ export default function App() {
             <button className="detail-back" onClick={() => setSelectedArticleId(null)}>← Back to category</button>
             <div className="article-reader-meta"><span>{selectedArticle.category}</span><span>{selectedArticle.readTime}</span></div>
             <h3>{selectedArticle.title}</h3><p className="article-reader-intro">{selectedArticle.excerpt}</p>
-            <div className="article-reader-body">{selectedArticle.sections.map(part => <section key={part.heading}><h4>{part.heading}</h4><p>{part.body}</p></section>)}</div>
-            {selectedArticle.resources.length > 0 && <div className="article-resources"><h4>Explore these resources</h4><ul>{selectedArticle.resources.map(resource => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer">{resource.label} ↗</a></li>)}</ul></div>}
+            <div className="article-reader-body">{selectedArticle.sections.map((part: { heading: string; body: string }) => <section key={part.heading}><h4>{part.heading}</h4><p>{part.body}</p></section>)}</div>
+            {selectedArticle.resources.length > 0 && <div className="article-resources"><h4>Explore these resources</h4><ul>{selectedArticle.resources.map((resource: { label: string; url: string }) => <li key={resource.url}><a href={resource.url} target="_blank" rel="noreferrer">{resource.label} ↗</a></li>)}</ul></div>}
           </article> : <>
             <h2>Guides and articles</h2>
             {categoryArticles.length ? <div className="article-grid">{categoryArticles.map((article,index) => <article className="article-card" key={article.id}>
