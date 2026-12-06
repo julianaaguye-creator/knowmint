@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import { useAuth } from './lib/AuthContext'
 
@@ -17,6 +17,18 @@ export default function AccountPage() {
   const [message, setMessage] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [recoveryMode, setRecoveryMode] = useState(false)
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(event => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setMode('reset')
+        setRecoveryMode(true)
+        setMessage('Choose a new password for your Knowmint account.')
+      }
+    })
+    return () => subscription.unsubscribe()
+  }, [])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -57,6 +69,12 @@ export default function AccountPage() {
         })
         if (error) throw error
         setMessage('You are signed in. Your student workspace is ready.')
+      } else if (recoveryMode) {
+        const { error } = await supabase.auth.updateUser({ password })
+        if (error) throw error
+        setRecoveryMode(false)
+        setPassword('')
+        setMessage('Your password has been updated. You can now sign in with the new password.')
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
           redirectTo: window.location.origin + '/account',
@@ -102,7 +120,7 @@ export default function AccountPage() {
           <button className={mode === 'signup' ? 'active' : ''} onClick={() => { setMode('signup'); setMessage(''); setErrorMessage('') }}>Create account</button>
         </div>
         <h2>{mode === 'signup' ? 'Create your account' : mode === 'reset' ? 'Reset your password' : 'Welcome back'}</h2>
-        <p className="account-card-subtitle">{mode === 'signup' ? 'A few details to get your student workspace ready.' : mode === 'reset' ? 'We will email you a secure reset link.' : 'Sign in to continue where you left off.'}</p>
+        <p className="account-card-subtitle">{mode === 'signup' ? 'A few details to get your student workspace ready.' : mode === 'reset' ? recoveryMode ? 'Choose a new password for your account.' : 'We will email you a secure reset link.' : 'Sign in to continue where you left off.'}</p>
         <form onSubmit={handleSubmit}>
           {mode === 'signup' && <>
             <label>Full name<input required autoComplete="name" value={fullName} onChange={event => setFullName(event.target.value)} placeholder="Your full name" /></label>
@@ -112,11 +130,11 @@ export default function AccountPage() {
             <label>Institution<input value={institution} onChange={event => setInstitution(event.target.value)} placeholder="Your school or institution" /></label>
           </>}
           <label>Email address<input required type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></label>
-          {mode !== 'reset' && <label>Password<input required type="password" minLength={8} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>}
+          {(mode !== 'reset' || recoveryMode) && <label>{recoveryMode ? 'New password' : 'Password'}<input required type="password" minLength={8} autoComplete={mode === 'signup' || recoveryMode ? 'new-password' : 'current-password'} value={password} onChange={event => setPassword(event.target.value)} placeholder="At least 8 characters" /></label>}
           {mode === 'login' && <button type="button" className="account-forgot" onClick={() => { setMode('reset'); setMessage(''); setErrorMessage('') }}>Forgot password?</button>}
           {message && <p className="account-success" role="status">{message}</p>}
           {errorMessage && <p className="account-error" role="alert">{errorMessage}</p>}
-          <button className="button button-dark account-submit" type="submit" disabled={busy || !isSupabaseConfigured}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create free account' : mode === 'reset' ? 'Send reset link' : 'Sign in'}</button>
+          <button className="button button-dark account-submit" type="submit" disabled={busy || !isSupabaseConfigured}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create free account' : mode === 'reset' ? recoveryMode ? 'Update password' : 'Send reset link' : 'Sign in'}</button>
         </form>
         {mode === 'reset' && <button className="account-secondary" onClick={() => setMode('login')}>← Back to sign in</button>}
         <small>Creating an account is separate from the Knowmint newsletter. You will not be subscribed to marketing emails automatically.</small>
