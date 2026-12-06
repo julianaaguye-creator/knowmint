@@ -9,6 +9,7 @@ import NewsletterManager from './NewsletterManager'
 import AdminSecurityManager from './AdminSecurityManager'
 import AnalyticsManager from './AnalyticsManager'
 import StudentActivityManager from './StudentActivityManager'
+import AnnouncementsManager from './AnnouncementsManager'
 
 export default function AdminPage() {
   const { user, loading, signOut } = useAuth()
@@ -52,6 +53,7 @@ export default function AdminPage() {
   if (adminPath === '/admin/settings') return <AdminSecurityManager />
   if (adminPath === '/admin/analytics') return <AnalyticsManager />
   if (adminPath === '/admin/activity') return <StudentActivityManager />
+  if (adminPath === '/admin/announcements') return <AnnouncementsManager />
   if (adminPath !== '/admin') {
     const sectionName = adminPath.split('/').pop()?.replace(/-/g, ' ') || 'this section'
     return <div className="admin-shell"><aside className="admin-sidebar"><a className="admin-brand" href="/"><span className="admin-brand-mark">K<span>✦</span></span><span>knowmint<small>COMMAND CENTRE</small></span></a><div className="admin-side-label">WORKSPACE</div><a className="admin-side-link" href="/admin">▦ &nbsp; Overview</a></aside><main className="admin-main"><header className="admin-topbar"><div><span className="admin-kicker">KNOWMINT / ADMINISTRATION</span><h2>{sectionName}</h2></div><a className="admin-primary" href="/admin">← Back to overview</a></header><section className="admin-gate"><div className="admin-gate-card"><div className="admin-crown">✦</div><span className="admin-kicker">MODULE IN DEVELOPMENT</span><h1>{sectionName}<br /><em>coming next.</em></h1><p>Your administrator access is active. This management module is being connected to the Knowmint database and will appear here when it is ready.</p><a className="admin-primary" href="/admin">Return to Command Centre ↗</a></div></section></main></div>
@@ -72,6 +74,7 @@ export default function AdminPage() {
       <div className="admin-side-label">COMMUNITY</div>
       <a className="admin-side-link" href="/admin/students"><span>♙</span> Students</a>
       <a className="admin-side-link" href="/admin/activity"><span>◷</span> Student activity</a>
+      <a className="admin-side-link" href="/admin/announcements"><span>◉</span> Announcements</a>
       <a className="admin-side-link" href="/admin/newsletter"><span>✉</span> Newsletter</a>
       <div className="admin-sidebar-bottom"><div className="admin-secure"><span>●</span> Secure administrator session</div><a href="/">← View public website</a></div>
     </aside>
@@ -87,6 +90,7 @@ export default function AdminPage() {
         <a className="admin-module" href="/admin/resources"><span className="admin-module-icon">⌘</span><span className="admin-module-tag">LEARNING DIRECTORY</span><h3>Learning resources</h3><p>Organise courses, useful websites, tools and digital skills pathways.</p><b>Manage resources ↗</b></a>
         <a className="admin-module" href="/admin/students"><span className="admin-module-icon">♙</span><span className="admin-module-tag">COMMUNITY</span><h3>Student accounts</h3><p>Build a clearer view of the Knowmint student community and its activity.</p><b>View students ↗</b></a>
         <a className="admin-module" href="/admin/activity"><span className="admin-module-icon">◷</span><span className="admin-module-tag">COMMUNITY INSIGHTS</span><h3>Student activity & engagement</h3><p>Understand what students explore, what they complete and how they use Knowmint.</p><b>View student activity ↗</b></a>
+        <a className="admin-module" href="/admin/announcements"><span className="admin-module-icon">◉</span><span className="admin-module-tag">STUDENT COMMUNICATION</span><h3>Notifications & announcements</h3><p>Publish scholarship alerts, learning updates, deadline reminders and important platform messages.</p><b>Manage announcements ↗</b></a>
         <a className="admin-module" href="/admin/newsletter"><span className="admin-module-icon">✉</span><span className="admin-module-tag">AUDIENCE</span><h3>Newsletter</h3><p>Manage the Knowmint newsletter audience and subscription operations.</p><b>Open newsletter ↗</b></a>
         <a className="admin-module admin-module-dark" href="/admin/settings"><span className="admin-module-icon">⚙</span><span className="admin-module-tag">PLATFORM CONTROL</span><h3>Administration & security</h3><p>Review administrator access and platform-level configuration.</p><b>Open settings ↗</b></a>
       </section>
