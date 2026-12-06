@@ -127,22 +127,25 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
             setProfile(localProfile)
           } else {
             setProfile({
-              studyLevel: remoteProfile.study_level || 'Undergraduate',
-              year: remoteProfile.study_year || '100 level',
-              field: remoteProfile.course_or_field || '',
-              institution: remoteProfile.institution || '',
-              interests: remoteProfile.interests || emptyProfile.interests,
+              studyLevel: remoteProfile.study_level || localProfile.studyLevel || 'Undergraduate',
+              year: remoteProfile.study_year || localProfile.year || '100 level',
+              field: remoteProfile.course_or_field || localProfile.field || '',
+              institution: remoteProfile.institution || localProfile.institution || '',
+              interests: remoteProfile.interests || localProfile.interests || emptyProfile.interests,
             })
           }
         }
 
         if (applicationsResult.data?.length) {
-          setTracked((applicationsResult.data as ApplicationRow[]).filter(row => row.opportunity_id).map(row => ({
+          const remoteTracked = (applicationsResult.data as ApplicationRow[]).filter(row => row.opportunity_id).map(row => ({
             opportunityId: row.opportunity_id as string,
             status: row.status,
             nextStep: row.next_step || '',
             updatedAt: row.updated_at || new Date().toISOString(),
-          })))
+          }))
+          const remoteIds = new Set(remoteTracked.map(item => item.opportunityId))
+          const localOnly = readArray<TrackedApplication>('knowmint-hub-tracker-v1').filter(item => !remoteIds.has(item.opportunityId))
+          setTracked([...remoteTracked, ...localOnly])
         } else {
           const localApplications = readArray<TrackedApplication>('knowmint-hub-tracker-v1')
           const imports = localApplications.map(item => {
@@ -167,8 +170,12 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
         }
 
         if (challengesResult.data?.length) {
-          setCompleted(challengesResult.data.filter(row => row.completed).map(row => row.challenge_id))
-          setChallengeNotes(Object.fromEntries(challengesResult.data.map(row => [row.challenge_id, row.notes || ''])))
+          const localCompleted = readArray<string>('knowmint-hub-challenges-v1')
+          const remoteCompleted = challengesResult.data.filter(row => row.completed).map(row => row.challenge_id)
+          setCompleted([...new Set([...remoteCompleted, ...localCompleted])])
+          const localNotes = readStored('knowmint-hub-challenge-notes-v1', {} as Record<string, string>)
+          const remoteNotes = Object.fromEntries(challengesResult.data.map(row => [row.challenge_id, row.notes || '']))
+          setChallengeNotes({ ...localNotes, ...Object.fromEntries(Object.entries(remoteNotes).filter(([, value]) => Boolean(value))) })
         } else {
           const localCompleted = readArray<string>('knowmint-hub-challenges-v1')
           const localNotes = readStored('knowmint-hub-challenge-notes-v1', {} as Record<string, string>)
