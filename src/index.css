@@ -475,3 +475,7 @@
 /* Keep account access visible in the mobile navigation */
 .mobile-account-link{display:none}
 @media(max-width:760px){.mobile-account-link{display:block;padding-top:12px;border-top:1px solid #e6eeea;color:#168c68;font-weight:800}}
+
+
+/* Prominent account action in the mobile header */
+@media(max-width:760px){.header{flex-wrap:nowrap;gap:10px}.brand-lockup-link{order:1;flex:1;min-width:0;width:auto}.menu-toggle{order:3;flex:0 0 auto}.header-cta{display:inline-flex;order:2;align-items:center;justify-content:center;white-space:nowrap;padding:10px 12px;border:1px solid #36D6A0;background:#EAF3F1;color:#142B45;font-size:10px;font-weight:800;flex:0 0 auto}.header-cta span{margin-left:4px}.mobile-account-link{display:none}}
