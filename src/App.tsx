@@ -871,7 +871,7 @@ export default function App() {
                 currentCategory.slug === 'scholarships' ? [{label:'Federal Scholarship Board',url:'https://fsbn.com.ng/'},{label:'Commonwealth Scholarships',url:'https://cscuk.fcdo.gov.uk/scholarships/'}] :
                 [{label:'Khan Academy',url:'https://www.khanacademy.org/'},{label:'MIT OpenCourseWare',url:'https://ocw.mit.edu/'},{label:'OpenLearn',url:'https://www.open.edu/openlearn/'}]),
               ...managedLearningResources.filter(resource => (currentCategory.slug === 'education' ? ['education', 'student resources'].includes(resource.category.toLowerCase()) : resource.category.toLowerCase().replace(/\s+/g, '-') === currentCategory.slug)).map(resource => ({label:resource.title,url:resource.url}))
-            ].map(resource => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.url}>{resource.label} ↗</a>)}
+            ].map(resource => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.url} onClick={() => { if (user?.id) void supabase.from('student_activity_events').insert({ user_id: user.id, event_type: 'resource_click', item_type: 'resource', item_id: resource.url, item_title: resource.label, category_slug: currentCategory.slug }) }}>{resource.label} ↗</a>)}
           </div>
         </div>
         <a className="button button-dark" href="/#explore">Explore another category <Arrow /></a>
