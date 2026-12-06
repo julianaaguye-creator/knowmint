@@ -526,6 +526,7 @@ export default function App() {
   const [selectedOpportunityId, setSelectedOpportunityId] = useState<string | null>(null)
   const [managedOpportunities, setManagedOpportunities] = useState<any[]>([])
   const [managedArticles, setManagedArticles] = useState<any[]>([])
+  const [managedLearningResources, setManagedLearningResources] = useState<any[]>([])
   useEffect(() => {
     let active = true
     async function loadPublishedArticles() {
@@ -549,6 +550,16 @@ export default function App() {
       setManagedArticles(mapped)
     }
     void loadPublishedArticles()
+    return () => { active = false }
+  }, [])
+  useEffect(() => {
+    let active = true
+    async function loadPublishedLearningResources() {
+      const { data } = await supabase.from('learning_resources').select('*').eq('status', 'published').order('featured', { ascending: false }).order('created_at', { ascending: false })
+      if (!active || !data) return
+      setManagedLearningResources(data)
+    }
+    void loadPublishedLearningResources()
     return () => { active = false }
   }, [])
   const articles = [...managedArticles, ...starterArticles]
@@ -819,13 +830,15 @@ export default function App() {
           <h2>Useful places to learn</h2>
           <p>Start with trusted learning platforms and official resources. Check each provider's terms, availability and any certificate or exam fees.</p>
           <div className="category-resource-links">
-            {(currentCategory.slug === 'technology' ? [{label:'Microsoft Learn',url:'https://learn.microsoft.com/training/'},{label:'Cisco Networking Academy',url:'https://www.netacad.com/'},{label:'IBM SkillsBuild',url:'https://skillsbuild.org/'},{label:'Google for Developers',url:'https://developers.google.com/'}] :
-              currentCategory.slug === 'productivity' ? [{label:'Google Workspace Learning Center',url:'https://support.google.com/a/users/'},{label:'Microsoft 365 training',url:'https://support.microsoft.com/training'},{label:'Notion guides',url:'https://www.notion.com/help/guides'}] :
-              currentCategory.slug === 'digital-skills' ? [{label:'freeCodeCamp',url:'https://www.freecodecamp.org/learn/'},{label:'Microsoft Learn',url:'https://learn.microsoft.com/training/'},{label:'Google Skillshop',url:'https://skillshop.withgoogle.com/'},{label:'Cisco Networking Academy',url:'https://www.netacad.com/'}] :
-              currentCategory.slug === 'student-finance' ? [{label:'Central Bank of Nigeria',url:'https://www.cbn.gov.ng/'},{label:'SEC Nigeria investor education',url:'https://sec.gov.ng/'},{label:'Consumer protection resources',url:'https://fccpc.gov.ng/'}] :
-              currentCategory.slug === 'scholarships' ? [{label:'Federal Scholarship Board',url:'https://fsbn.com.ng/'},{label:'Commonwealth Scholarships',url:'https://cscuk.fcdo.gov.uk/scholarships/'}] :
-              [{label:'Khan Academy',url:'https://www.khanacademy.org/'},{label:'MIT OpenCourseWare',url:'https://ocw.mit.edu/'},{label:'OpenLearn',url:'https://www.open.edu/openlearn/'}]
-            ).map(resource => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.url}>{resource.label} ↗</a>)}
+            {[
+              ...(currentCategory.slug === 'technology' ? [{label:'Microsoft Learn',url:'https://learn.microsoft.com/training/'},{label:'Cisco Networking Academy',url:'https://www.netacad.com/'},{label:'IBM SkillsBuild',url:'https://skillsbuild.org/'},{label:'Google for Developers',url:'https://developers.google.com/'}] :
+                currentCategory.slug === 'productivity' ? [{label:'Google Workspace Learning Center',url:'https://support.google.com/a/users/'},{label:'Microsoft 365 training',url:'https://support.microsoft.com/training'},{label:'Notion guides',url:'https://www.notion.com/help/guides'}] :
+                currentCategory.slug === 'digital-skills' ? [{label:'freeCodeCamp',url:'https://www.freecodecamp.org/learn/'},{label:'Microsoft Learn',url:'https://learn.microsoft.com/training/'},{label:'Google Skillshop',url:'https://skillshop.withgoogle.com/'},{label:'Cisco Networking Academy',url:'https://www.netacad.com/'}] :
+                currentCategory.slug === 'student-finance' ? [{label:'Central Bank of Nigeria',url:'https://www.cbn.gov.ng/'},{label:'SEC Nigeria investor education',url:'https://sec.gov.ng/'},{label:'Consumer protection resources',url:'https://fccpc.gov.ng/'}] :
+                currentCategory.slug === 'scholarships' ? [{label:'Federal Scholarship Board',url:'https://fsbn.com.ng/'},{label:'Commonwealth Scholarships',url:'https://cscuk.fcdo.gov.uk/scholarships/'}] :
+                [{label:'Khan Academy',url:'https://www.khanacademy.org/'},{label:'MIT OpenCourseWare',url:'https://ocw.mit.edu/'},{label:'OpenLearn',url:'https://www.open.edu/openlearn/'}]),
+              ...managedLearningResources.filter(resource => resource.category.toLowerCase().replace(/\\s+/g, '-') === currentCategory.slug).map(resource => ({label:resource.title,url:resource.url}))
+            ].map(resource => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.url}>{resource.label} ↗</a>)}
           </div>
         </div>
         <a className="button button-dark" href="/#explore">Explore another category <Arrow /></a>
