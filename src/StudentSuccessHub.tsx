@@ -145,7 +145,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
         {activeTab === 'matches' && <div className="hub-content">
           <div className="hub-section-heading">
             <div><div className="eyebrow"><span /> PERSONALISE YOUR DISCOVERY</div><h2>Tell us a little<br /><em>about your goals.</em></h2></div>
-            <p>Your profile helps filter the opportunities currently listed on Knowmint. A match is a starting point, not a guarantee of eligibility or selection.</p>
+            <p>Study level and year filter the current listings. Your course, institution and interests help you organise your goals, but are not yet used as eligibility filters. A match is a starting point, not a guarantee of eligibility or selection.</p>
           </div>
           <div className="hub-profile-layout">
             <form className="hub-profile-form" onSubmit={event => { event.preventDefault(); window.localStorage.setItem('knowmint-hub-profile-v1', JSON.stringify(profile)); setProfileSaved(true) }}>
