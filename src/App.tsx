@@ -837,7 +837,7 @@ export default function App() {
                 currentCategory.slug === 'student-finance' ? [{label:'Central Bank of Nigeria',url:'https://www.cbn.gov.ng/'},{label:'SEC Nigeria investor education',url:'https://sec.gov.ng/'},{label:'Consumer protection resources',url:'https://fccpc.gov.ng/'}] :
                 currentCategory.slug === 'scholarships' ? [{label:'Federal Scholarship Board',url:'https://fsbn.com.ng/'},{label:'Commonwealth Scholarships',url:'https://cscuk.fcdo.gov.uk/scholarships/'}] :
                 [{label:'Khan Academy',url:'https://www.khanacademy.org/'},{label:'MIT OpenCourseWare',url:'https://ocw.mit.edu/'},{label:'OpenLearn',url:'https://www.open.edu/openlearn/'}]),
-              ...managedLearningResources.filter(resource => resource.category.toLowerCase().replace(/\\s+/g, '-') === currentCategory.slug).map(resource => ({label:resource.title,url:resource.url}))
+              ...managedLearningResources.filter(resource => (currentCategory.slug === 'education' ? ['education', 'student resources'].includes(resource.category.toLowerCase()) : resource.category.toLowerCase().replace(/\s+/g, '-') === currentCategory.slug)).map(resource => ({label:resource.title,url:resource.url}))
             ].map(resource => <a href={resource.url} target="_blank" rel="noreferrer" key={resource.url}>{resource.label} ↗</a>)}
           </div>
         </div>
