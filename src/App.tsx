@@ -647,7 +647,7 @@ export default function App() {
           <div className="hub-promo-points">
             <div><b>01</b><span>Personalised opportunity matching</span></div>
             <div><b>02</b><span>Application progress tracker</span></div>
-            <div><b>03</b><span>Practical weekly skill challenges</span></div>
+            <div><b>03</b><span>Practical skill challenges</span></div>
             <div><b>04</b><span>Student stories and community</span></div>
           </div>
         </section>
