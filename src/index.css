@@ -314,3 +314,40 @@
 .newsletter-load-more{display:flex;justify-content:center;margin-top:18px}
 .newsletter-load-more button:disabled{opacity:.6;cursor:wait}
 @media(max-width:650px){.newsletter-stats{grid-template-columns:1fr}.newsletter-toolbar{grid-template-columns:1fr}.newsletter-table{min-width:480px}}
+
+
+/* Knowmint administration and security */
+.security-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.security-summary article{display:grid;gap:8px;padding:18px 20px;background:#fff;border:1px solid #e3eae7;border-radius:12px}
+.security-summary article span{font-size:8px;font-weight:800;letter-spacing:1px;color:#87958e}
+.security-summary article b{font:800 25px 'Plus Jakarta Sans';color:#173c32}
+.security-summary article small{font-size:10px;color:#829089}
+.security-help{font-size:11px;line-height:1.7;color:#71817a;margin:-8px 0 18px}
+.security-grant-form{display:grid;grid-template-columns:minmax(0,1fr) 230px auto;gap:12px;align-items:end}
+.security-grant-form label{display:grid;gap:7px;color:#405965;font-size:10px;font-weight:800}
+.security-grant-form input,.security-grant-form select{width:100%;box-sizing:border-box;border:1px solid #dfe8e3;border-radius:8px;padding:12px;background:#fbfdfc;color:#213d45;font:500 11px 'DM Sans'}
+.security-grant-form .admin-primary{border:0;cursor:pointer;white-space:nowrap}
+.security-grant-form .admin-primary:disabled{opacity:.6;cursor:wait}
+.security-admin-list{display:grid;gap:10px}
+.security-admin-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 15px;align-items:center;padding:16px;border:1px solid #e6ece8;border-radius:11px}
+.security-admin-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.security-admin-avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:#e8f2ed;color:#244c3b;font-weight:800}
+.security-admin-identity>div{display:grid;gap:4px;min-width:0}
+.security-admin-identity b{font-size:11px;color:#203b32;overflow-wrap:anywhere}
+.security-admin-identity small,.security-last-seen{font-size:9px;color:#8a9890}
+.security-admin-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.security-role{padding:6px 9px;border-radius:20px;background:#eef3f0;color:#6f7c75;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.security-role.super_admin{background:#fff4d9;color:#946b1e}
+.security-role.admin{background:#e7f1ff;color:#35658e}
+.security-role.editor{background:#e7f8ef;color:#168b65}
+.security-admin-actions select{border:1px solid #dfe8e3;border-radius:7px;padding:8px;background:#fff;color:#40564d;font:700 9px 'DM Sans'}
+.security-revoke{border:1px solid #f0d8d3;border-radius:7px;padding:8px 10px;background:#fff;color:#a34c3e;font:700 9px 'DM Sans';cursor:pointer}
+.security-last-seen{grid-column:1/-1;padding-left:50px}
+.security-audit-list{display:grid}
+.security-audit-list article{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:15px 0;border-bottom:1px solid #edf1ee}
+.security-audit-list article:last-child{border-bottom:0}
+.security-audit-list b{font-size:11px;color:#243e34}
+.security-audit-list p{margin:5px 0;color:#687a70;font-size:10px}
+.security-audit-list small,.security-audit-list time{font-size:9px;color:#94a099}
+.security-audit-list time{text-align:right;white-space:nowrap}
+@media(max-width:760px){.security-summary{grid-template-columns:1fr}.security-grant-form{grid-template-columns:1fr}.security-admin-card{grid-template-columns:1fr}.security-admin-actions{justify-content:flex-start}.security-last-seen{padding-left:0}.security-audit-list article{flex-direction:column;gap:6px}.security-audit-list time{text-align:left}}
