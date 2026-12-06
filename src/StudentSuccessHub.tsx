@@ -223,7 +223,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
         next_step: item.nextStep,
         updated_at: item.updatedAt,
       } : null
-    }).filter(Boolean)
+    }).filter((record): record is NonNullable<typeof record> => record !== null)
     if (records.length) void supabase.from('applications').upsert(records, { onConflict: 'user_id,opportunity_id' }).then(({ error }) => {
       if (error) { console.error('Application sync failed:', error); setCloudStatus('Some application changes could not sync. Please refresh and try again.') }
     })
