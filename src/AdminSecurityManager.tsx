@@ -23,8 +23,7 @@ export default function AdminSecurityManager() {
   const [admins, setAdmins] = useState<AdminAccount[]>([])
   const [activity, setActivity] = useState<AuditEntry[]>([])
   const [email, setEmail] = useState('')
-  const [role, setRole] = useState<'admin' | 'editor'>('editor')
-  const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -52,7 +51,7 @@ export default function AdminSecurityManager() {
     setNotice('')
     const { error: grantError } = await supabase.rpc('grant_admin_access', {
       p_email: email.trim(),
-      p_role: role,
+      p_role: 'admin',
     })
     if (grantError) setError(grantError.message)
     else {
@@ -61,21 +60,6 @@ export default function AdminSecurityManager() {
       await loadData()
     }
     setSaving(false)
-  }
-
-  async function changeRole(account: AdminAccount, nextRole: 'admin' | 'editor') {
-    if (account.role === 'super_admin') return
-    setError('')
-    setNotice('')
-    const { error: updateError } = await supabase.rpc('grant_admin_access', {
-      p_email: account.email,
-      p_role: nextRole,
-    })
-    if (updateError) setError(updateError.message)
-    else {
-      setNotice('Administrator role updated.')
-      await loadData()
-    }
   }
 
   async function revokeAccess(account: AdminAccount) {
@@ -117,16 +101,15 @@ export default function AdminSecurityManager() {
       </section>
       <section className="security-summary">
         <article><span>SUPER ADMINISTRATORS</span><b>{superAdmins}</b><small>Full platform control</small></article>
-        <article><span>ADMINISTRATORS</span><b>{admins.filter(item => item.role === 'admin').length}</b><small>Operational access</small></article>
-        <article><span>EDITORS</span><b>{admins.filter(item => item.role === 'editor').length}</b><small>Content access level</small></article>
+        <article><span>STANDARD ADMINISTRATORS</span><b>{admins.filter(item => item.role !== 'super_admin').length}</b><small>Command Centre access</small></article>
+        <article><span>ACCESS CONTROL</span><b>Protected</b><small>Only super admins can manage roles</small></article>
       </section>
       <section className="opp-admin-editor">
         <div className="opp-admin-section-title"><div><span className="admin-kicker">GRANT PLATFORM ACCESS</span><h2>Add an administrator</h2></div></div>
-        <p className="security-help">The person must already have a Knowmint account. Enter the same email address they registered with. This grants Command Centre access; it does not create a new account.</p>
+        <p className="security-help">The person must already have a Knowmint account. Enter the same email address they registered with. This grants full Command Centre access; it does not create a new account.</p>
         <form onSubmit={grantAccess} className="security-grant-form">
           <label>Email address<input type="email" required value={email} onChange={event => setEmail(event.target.value)} placeholder="person@example.com" /></label>
-          <label>Access level<select value={role} onChange={event => setRole(event.target.value as 'admin' | 'editor')}><option value="editor">Editor — content management</option><option value="admin">Administrator — platform operations</option></select></label>
-          <button className="admin-primary" type="submit" disabled={saving}>{saving ? 'Updating access…' : 'Grant access'}</button>
+          <div className="security-grant-note">Standard administrator · full Command Centre access</div><button className="admin-primary" type="submit" disabled={saving}>{saving ? 'Updating access…' : 'Grant access'}</button>
         </form>
         {error && <p className="opp-feedback error">{error}</p>}
         {notice && <p className="opp-feedback success">{notice}</p>}
@@ -136,8 +119,8 @@ export default function AdminSecurityManager() {
         {loading ? <p className="opp-empty">Loading administrator accounts…</p> : admins.length === 0 ? <p className="opp-empty">No administrator accounts found.</p> : <div className="security-admin-list">{admins.map(account => <article className="security-admin-card" key={account.user_id}>
           <div className="security-admin-identity"><span className="security-admin-avatar">{account.email.charAt(0).toUpperCase()}</span><div><b>{account.email}</b><small>Added {new Date(account.created_at).toLocaleDateString()}</small></div></div>
           <div className="security-admin-actions">
-            <span className={'security-role '+account.role}>{account.role.replace('_',' ')}</span>
-            {account.role !== 'super_admin' && <><select aria-label={`Change role for ${account.email}`} value={account.role} onChange={event => void changeRole(account, event.target.value as 'admin' | 'editor')}><option value="editor">Editor</option><option value="admin">Administrator</option></select><button className="security-revoke" onClick={() => void revokeAccess(account)}>Revoke access</button></>}
+            <span className={'security-role '+account.role}>{account.role === 'super_admin' ? 'Super administrator' : 'Administrator'}</span>
+            {account.role !== 'super_admin' && <button className="security-revoke" onClick={() => void revokeAccess(account)}>Revoke access</button>}
           </div>
           <small className="security-last-seen">Last sign-in: {account.last_sign_in_at ? new Date(account.last_sign_in_at).toLocaleString() : 'No sign-in recorded'}</small>
         </article>)}</div>}
