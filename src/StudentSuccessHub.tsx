@@ -73,7 +73,6 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
   const [activeTab, setActiveTab] = useState('matches')
   const [challengeNotes, setChallengeNotes] = useState<Record<string, string>>(() => readStored('knowmint-hub-challenge-notes-v1', {} as Record<string, string>))
 
-  useEffect(() => { window.localStorage.setItem('knowmint-hub-profile-v1', JSON.stringify(profile)) }, [profile])
   useEffect(() => { window.localStorage.setItem('knowmint-hub-tracker-v1', JSON.stringify(tracked)) }, [tracked])
   useEffect(() => { window.localStorage.setItem('knowmint-hub-challenges-v1', JSON.stringify(completed)) }, [completed])
   useEffect(() => { window.localStorage.setItem('knowmint-hub-challenge-notes-v1', JSON.stringify(challengeNotes)) }, [challengeNotes])
@@ -149,7 +148,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
             <p>Your profile helps filter the opportunities currently listed on Knowmint. A match is a starting point, not a guarantee of eligibility or selection.</p>
           </div>
           <div className="hub-profile-layout">
-            <form className="hub-profile-form" onSubmit={event => { event.preventDefault(); setProfileSaved(true) }}>
+            <form className="hub-profile-form" onSubmit={event => { event.preventDefault(); window.localStorage.setItem('knowmint-hub-profile-v1', JSON.stringify(profile)); setProfileSaved(true) }}>
               <label>Study level
                 <select value={profile.studyLevel} onChange={event => updateProfile('studyLevel', event.target.value)}>
                   <option>Undergraduate</option><option>Postgraduate</option>
@@ -170,7 +169,7 @@ export default function StudentSuccessHub({ opportunities }: { opportunities: Op
                 <input value={profile.interests} onChange={event => updateProfile('interests', event.target.value)} placeholder="Scholarships, internships, technology..." />
               </label>
               <button className="hub-save-button" type="submit">{profileSaved ? 'Profile saved ✓' : 'Save my profile'}</button>
-              <small>Your profile is saved in this browser on this device. It is not sent to Knowmint or shared with opportunity providers.</small>
+              <small>Your profile is saved when you select the save button, in this browser on this device. It is not sent to Knowmint or shared with opportunity providers.</small>
             </form>
             <div className="hub-match-panel">
               <div className="hub-match-panel-top"><span>YOUR CURRENT DISCOVERY</span><b>{matchedOpportunities.length} POTENTIAL MATCHES</b></div>
