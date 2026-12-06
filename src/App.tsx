@@ -532,9 +532,9 @@ export default function App() {
       const { data } = await supabase.from('articles').select('*').eq('status', 'published').order('published_at', { ascending: false })
       if (!active || !data) return
       const mapped = data.map((item: any) => {
-        const blocks = String(item.content || '').split(/\\n\\s*\\n/).map((part: string) => part.trim()).filter(Boolean)
+        const blocks = String(item.content || '').split(/\n\s*\n/).map((part: string) => part.trim()).filter(Boolean)
         const sections = blocks.map((part: string, index: number) => {
-          const lines = part.split('\\n')
+          const lines = part.split('\n')
           const heading = lines[0].startsWith('## ') ? lines.shift()!.slice(3).trim() : (index === 0 ? 'Overview' : 'More details')
           return { heading, body: lines.join(' ').trim() || part }
         })
