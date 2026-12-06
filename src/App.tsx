@@ -613,6 +613,8 @@ export default function App() {
   const selectedOpportunity = directoryOpportunities.find(item => item.id === selectedOpportunityId)
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null)
   const selectedArticle = articles.find(item => item.id === selectedArticleId)
+  const categorySlug = currentPath.startsWith('/category/') ? currentPath.slice('/category/'.length) : ''
+  const currentCategory = categories.find(item => item.slug === categorySlug)
 
   useEffect(() => {
     const siteName = 'Knowmint'
@@ -698,8 +700,6 @@ export default function App() {
       item_title: selectedOpportunity.title,
     })
   }, [user?.id, selectedOpportunityId])
-  const categorySlug = currentPath.startsWith('/category/') ? currentPath.slice('/category/'.length) : ''
-  const currentCategory = categories.find(item => item.slug === categorySlug)
   const analyticsCategory = currentCategory?.slug || (
     currentPath === '/' ? 'home' :
     currentPath === '/student-hub' ? 'student-hub' :
